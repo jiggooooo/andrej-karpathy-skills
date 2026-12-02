@@ -1,0 +1,449 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05070c;font-family:M,sans-serif;font-weight:800}
+svg{position:absolute;left:0;top:0} svg text{font-family:M,sans-serif;font-weight:800}
+.txt{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.85)}
+.txt .a{color:#ff2626}
+#sub{position:absolute;left:40px;right:40px;top:250px;text-align:center;font-size:98px;line-height:1.06;transform-origin:50% 0}
+#sub.g{color:#ff2626}
+#sub .lab{display:inline-block;font-size:34px;letter-spacing:4px;color:#fff;-webkit-text-stroke:0;background:rgba(0,0,0,.72);border:3px solid #ff2626;border-radius:30px;padding:6px 22px 8px;margin-bottom:14px;text-shadow:none}
+#sub .lab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff2626;margin-right:12px;vertical-align:middle}
+#end{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:120px;line-height:1.15;opacity:0;transform-origin:50% 50%}
+#end small{display:block;font-size:76px;margin-top:60px}
+#clock{position:absolute;top:150px;left:50%;transform:translateX(-50%);padding:6px 28px 10px;border-radius:40px;background:rgba(0,0,0,.66);border:3px solid rgba(255,38,38,.85);color:#fff;font-size:46px;letter-spacing:3px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#clock i{width:18px;height:18px;border-radius:50%;background:#ff2626;display:inline-block}
+#rules{position:absolute;left:90px;right:90px;top:540px;padding:18px 34px 22px;border-radius:26px;background:rgba(8,8,12,.86);border:4px solid #ff2626;color:#fff;transform-origin:50% 0}
+#rules h3{margin:0 0 10px;font-size:40px;letter-spacing:6px;color:#ff2626;text-align:center}
+.row{display:flex;align-items:center;gap:26px;font-size:54px;height:84px}
+.box{width:58px;height:58px;border:5px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:48px;flex:none}
+.row.on .box{background:#ff2626;border-color:#ff2626}
+.row .t{opacity:.25} .row.vis .t{opacity:1}
+.row.x .box{background:#000;border-color:#ff2626;color:#ff2626}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:.08;mix-blend-mode:screen}
+#red{background:radial-gradient(ellipse at 50% 55%,rgba(255,0,0,0) 30%,rgba(190,0,0,.8) 100%);opacity:0}
+#flash{background:#fff;opacity:0}
+#dim{background:#000;opacity:0}
+#scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 3px,rgba(0,0,0,0) 3px 7px);opacity:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:1100px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.42) 25%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.06) 80%,rgba(0,0,0,0))}
+#cctv{position:absolute;left:70px;right:70px;top:1500px;display:flex;justify-content:space-between;color:#fff;font-size:40px;letter-spacing:3px;opacity:0}
+#vig,#red,#flash,#dim,#scan,#tint{position:absolute;inset:0;pointer-events:none}
+#cctv i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff2626;vertical-align:-2px}
+#tint{background:rgba(90,200,150,.22);mix-blend-mode:color;opacity:0}
+</style></head><body>
+<div id="stage">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence id="turb" type="turbulence" baseFrequency=".45 .9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="3" intercept="-.6"/><feFuncG type="linear" slope="3" intercept="-.6"/><feFuncB type="linear" slope="3" intercept="-.6"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>
+  <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ec4ff" stop-opacity=".7"/><stop offset="1" stop-color="#9ec4ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3030" stop-opacity=".75"/><stop offset="1" stop-color="#ff3030" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fogG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c9d2e0" stop-opacity=".55"/><stop offset="1" stop-color="#c9d2e0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1a"/><stop offset="1" stop-color="#2a3350"/></linearGradient>
+  <linearGradient id="tvMenuG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f2e"/><stop offset="1" stop-color="#3a0d14"/></linearGradient>
+  <linearGradient id="ctaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0204"/><stop offset=".6" stop-color="#2a0508"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <clipPath id="scrClip"><rect x="18" y="18" width="464" height="1004" rx="50"/></clipPath>
+  <clipPath id="tvClip"><rect x="190" y="620" width="700" height="420"/></clipPath>
+  <clipPath id="glassClip"><rect x="150" y="590" width="780" height="940"/></clipPath>
+</defs>
+<g id="cam">
+
+<!-- WOHNZIMMER (POV vom Sofa) -->
+<g id="sRoom">
+  <rect x="-600" y="-600" width="2280" height="1850" fill="#141826"/>
+  <g stroke="#191e2f" stroke-width="16"><path d="M-480 -600 V1250 M-240 -600 V1250 M0 -600 V1250 M240 -600 V1250 M480 -600 V1250 M720 -600 V1250 M960 -600 V1250 M1200 -600 V1250 M1440 -600 V1250"/></g>
+  <rect x="-600" y="1250" width="2280" height="1300" fill="#1c1510"/>
+  <path d="M-600 1330 H1700 M-600 1440 H1700 M-600 1580 H1700" stroke="#140f0b" stroke-width="6"/>
+  <!-- Fenster links (Vorhang) -->
+  <rect x="-420" y="520" width="320" height="560" fill="#0b1124" stroke="#2a1d14" stroke-width="16"/>
+  <ellipse cx="-260" cy="820" rx="200" ry="160" fill="url(#fogG)" opacity=".5"/>
+  <path d="M-440 480 Q-380 800 -430 1120 L-330 1120 Q-360 800 -340 480Z" fill="#3a1418"/><path d="M-80 480 Q-140 800 -90 1120 L-190 1120 Q-160 800 -180 480Z" fill="#3a1418"/>
+  <!-- leerer Sessel -->
+  <g transform="translate(-30 0)"><rect x="0" y="1010" width="150" height="200" rx="30" fill="#2c2a3c" stroke="#000" stroke-width="7"/><rect x="-20" y="1120" width="190" height="150" rx="30" fill="#353348" stroke="#000" stroke-width="7"/></g>
+  <!-- dunkle Tür rechts -->
+  <rect x="960" y="560" width="240" height="690" fill="#050608" stroke="#2a1d14" stroke-width="16"/>
+  <rect id="doorGap" x="960" y="560" width="240" height="690" fill="#000"/>
+  <!-- TV -->
+  <ellipse id="tvGlow" cx="540" cy="830" rx="620" ry="520" fill="url(#glowB)" opacity=".55"/>
+  <rect x="200" y="1080" width="680" height="150" rx="10" fill="#2a1f18" stroke="#000" stroke-width="8"/>
+  <path d="M220 1150 H860" stroke="#000" stroke-width="5"/>
+  <rect x="170" y="600" width="740" height="460" rx="14" fill="#0b0b0e" stroke="#000" stroke-width="8"/>
+  <rect x="520" y="1060" width="40" height="24" fill="#0b0b0e"/>
+  <g clip-path="url(#tvClip)">
+    <rect x="190" y="620" width="700" height="420" fill="#000"/>
+    <g id="tvMenu">
+      <rect x="190" y="620" width="700" height="420" fill="url(#tvMenuG)"/>
+      <g transform="translate(540 800)"><path d="M-40 -40 L50 0 L-40 40Z" fill="#fff" opacity=".9"/></g>
+      <text x="540" y="700" text-anchor="middle" font-size="52" fill="#fff" letter-spacing="8">HORRORNACHT</text>
+      <text id="tvCount" x="540" y="930" text-anchor="middle" font-size="36" fill="#cfd6e4">Film startet in 0:10</text>
+      <rect x="290" y="965" width="500" height="14" rx="7" fill="#444"/><rect id="tvBar" x="290" y="965" width="10" height="14" rx="7" fill="#ff2626"/>
+    </g>
+    <rect id="tvStatic" x="190" y="620" width="700" height="420" filter="url(#noise)" opacity="0"/>
+    <g id="tvCam" opacity="0"><rect x="190" y="620" width="700" height="420" fill="#10141f"/><g transform="translate(540 830) scale(.6) translate(-540 -1230)"><g id="tvCamIn"></g></g><rect x="190" y="620" width="700" height="420" fill="rgba(90,200,150,.12)"/><circle id="tvRec" cx="230" cy="655" r="10" fill="#ff2626"/></g>
+    <rect id="tvOff" x="190" y="620" width="700" height="420" fill="#000" opacity="0"/>
+  </g>
+  <rect id="roomDark" x="-600" y="-600" width="2280" height="3120" fill="#000" opacity="0"/>
+  <!-- Popcorn-Eimer + Hände -->
+  <g id="bucket">
+    <path d="M300 1560 L780 1560 L720 2000 L360 2000Z" fill="#f4f1ea" stroke="#000" stroke-width="9"/>
+    <g fill="#d32626"><path d="M360 1560 L420 1560 L440 2000 L395 2000Z"/><path d="M510 1560 L570 1560 L565 2000 L515 2000Z"/><path d="M660 1560 L720 1560 L685 2000 L640 2000Z"/></g>
+    <g id="pops" fill="#fff6d6" stroke="#000" stroke-width="5"></g>
+  </g>
+  <g id="handL"><path d="M-60 1960 L190 1960 L300 1640 L130 1580Z" fill="#e87d2f" stroke="#000" stroke-width="8"/><ellipse cx="290" cy="1620" rx="78" ry="92" fill="#f3c9a6" stroke="#000" stroke-width="8"/></g>
+  <g id="handR"><path d="M1140 1960 L890 1960 L780 1640 L950 1580Z" fill="#e87d2f" stroke="#000" stroke-width="8"/><ellipse cx="790" cy="1620" rx="78" ry="92" fill="#f3c9a6" stroke="#000" stroke-width="8"/></g>
+</g>
+
+<!-- HANDY POV -->
+<g id="sPhone">
+  <rect x="-600" y="-600" width="2280" height="3120" fill="#0b0d14"/>
+  <ellipse cx="540" cy="520" rx="700" ry="420" fill="url(#glowB)" opacity=".35"/>
+  <rect x="180" y="180" width="720" height="440" fill="#1a2238" opacity=".5" filter="url(#blur20)"/>
+  <g id="rig">
+  <ellipse id="phAmb" cx="540" cy="1000" rx="600" ry="700" fill="url(#glowB)" opacity=".4"/>
+  <g id="phone" transform="translate(290 470)">
+    <rect x="0" y="0" width="500" height="1040" rx="64" fill="#121317" stroke="#2c2e36" stroke-width="8"/>
+    <g clip-path="url(#scrClip)">
+      <rect x="18" y="18" width="464" height="1004" fill="#141a28"/>
+      <g transform="translate(18 18)">
+        <text id="stTime" x="40" y="54" font-size="30" fill="#fff">23:48</text>
+        <rect x="370" y="30" width="56" height="28" rx="6" fill="none" stroke="#fff" stroke-width="4"/><rect x="427" y="38" width="6" height="12" fill="#fff"/><rect x="374" y="34" width="34" height="20" rx="3" fill="#fff"/>
+        <g id="scrIn">
+          <circle cx="232" cy="270" r="92" fill="#3a4152"/><text x="232" y="308" text-anchor="middle" font-size="110" fill="#cfd6e4">?</text>
+          <text x="232" y="440" text-anchor="middle" font-size="54" fill="#fff">Unbekannt</text>
+          <text x="232" y="492" text-anchor="middle" font-size="30" fill="#9aa3b5">ruft an …</text>
+          <circle cx="110" cy="880" r="58" fill="#e53935"/><circle id="accBtn" cx="354" cy="880" r="58" fill="#2fbf5a"/>
+          <path d="M80 885 q30 -24 60 0 l-8 12 q-22 -12 -44 0Z" fill="#fff"/><path d="M324 875 q30 24 60 0 l-8 -12 q-22 12 -44 0Z" fill="#fff"/>
+          <circle id="tapA" cx="354" cy="880" r="60" fill="none" stroke="#fff" stroke-width="8" opacity="0"/>
+        </g>
+        <g id="scrCall">
+          <circle cx="232" cy="160" r="62" fill="#3a4152"/><text x="232" y="188" text-anchor="middle" font-size="74" fill="#cfd6e4">?</text>
+          <text x="232" y="270" text-anchor="middle" font-size="44" fill="#fff">Unbekannt</text>
+          <text id="callT" x="232" y="312" text-anchor="middle" font-size="30" fill="#9aa3b5">0:00</text>
+          <g id="wave"></g>
+          <circle cx="232" cy="900" r="58" fill="#e53935"/><path d="M202 905 q30 -24 60 0 l-8 12 q-22 -12 -44 0Z" fill="#fff"/>
+          <circle id="tapE" cx="232" cy="900" r="60" fill="none" stroke="#fff" stroke-width="8" opacity="0"/>
+        </g>
+        <g id="scrEnd"><text x="232" y="470" text-anchor="middle" font-size="44" fill="#c9ced8">Anruf beendet</text></g>
+        <g id="scrMsg">
+          <text x="232" y="200" text-anchor="middle" font-size="120" fill="#fff">23:51</text>
+          <text x="232" y="250" text-anchor="middle" font-size="28" fill="#9aa3b5">Mittwoch</text>
+          <g id="notif"><rect x="20" y="300" width="424" height="120" rx="26" fill="#2a3144"/><text x="48" y="348" font-size="26" fill="#9aa3b5">UNBEKANNT · jetzt</text><text x="48" y="392" font-size="32" fill="#fff">Neue Nachricht</text></g>
+          <g id="chat">
+            <rect x="0" y="0" width="464" height="1004" fill="#141a28"/>
+            <rect x="0" y="0" width="464" height="130" fill="#1d2436"/>
+            <circle cx="70" cy="85" r="34" fill="#3a4152"/><text x="70" y="100" text-anchor="middle" font-size="40" fill="#cfd6e4">?</text>
+            <text x="124" y="97" font-size="36" fill="#fff">Unbekannt</text>
+            <g id="b1"><rect x="24" y="190" width="200" height="80" rx="30" fill="#e9e9ee"/><text x="50" y="243" font-size="36" fill="#111">Lächle.</text></g>
+            <g id="dots"><rect x="24" y="300" width="120" height="70" rx="30" fill="#e9e9ee"/><circle id="d0" cx="56" cy="335" r="9" fill="#777"/><circle id="d1" cx="84" cy="335" r="9" fill="#777"/><circle id="d2" cx="112" cy="335" r="9" fill="#777"/></g>
+            <g id="b2"><rect x="24" y="300" width="400" height="130" rx="30" fill="#e9e9ee"/><text x="50" y="352" font-size="36" fill="#111">Du bist der</text><text x="50" y="402" font-size="36" fill="#d01818">Hauptdarsteller.</text></g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M-40 1960 L230 1960 L360 1540 L170 1470Z" fill="#e87d2f" stroke="#000" stroke-width="8"/>
+  <ellipse cx="300" cy="1440" rx="105" ry="120" fill="#f3c9a6" stroke="#000" stroke-width="8"/>
+  <g fill="#f3c9a6" stroke="#000" stroke-width="7"><ellipse cx="300" cy="1080" rx="44" ry="36"/><ellipse cx="296" cy="1180" rx="44" ry="36"/><ellipse cx="300" cy="1280" rx="44" ry="36"/></g>
+  <path d="M1120 1960 L850 1960 L720 1560 L910 1480Z" fill="#e87d2f" stroke="#000" stroke-width="8"/>
+  <ellipse cx="790" cy="1450" rx="100" ry="120" fill="#f3c9a6" stroke="#000" stroke-width="8"/>
+  <ellipse cx="720" cy="1330" rx="38" ry="70" transform="rotate(-25 720 1330)" fill="#f3c9a6" stroke="#000" stroke-width="7"/>
+  </g>
+</g>
+
+<!-- FENSTER -->
+<g id="sWin">
+  <rect x="-600" y="-600" width="2280" height="3120" fill="#0d1019"/>
+  <g clip-path="url(#glassClip)">
+    <rect x="150" y="590" width="780" height="940" fill="url(#sky)"/>
+    <circle cx="780" cy="720" r="160" fill="url(#glowB)"/><circle cx="780" cy="720" r="52" fill="#dfe6f8"/>
+    <path d="M100 1000 Q40 760 150 680 Q110 600 190 560 Q260 540 280 640 Q350 640 330 760 Q380 860 270 900 L260 1260 L200 1260Z" fill="#070a0c"/>
+    <path d="M100 1220 Q540 1170 980 1220 L980 1600 L100 1600Z" fill="#0f1a14"/>
+    <g fill="#141b1c" stroke="#06080a" stroke-width="4"><path d="M120 1130 h20 v120 h-20Z M200 1130 h20 v120 h-20Z M280 1130 h20 v120 h-20Z M760 1130 h20 v120 h-20Z M840 1130 h20 v120 h-20Z M920 1130 h20 v120 h-20Z"/><rect x="100" y="1160" width="880" height="14"/></g>
+    <g id="fog1" opacity=".9"><ellipse cx="300" cy="1160" rx="420" ry="110" fill="url(#fogG)"/><ellipse cx="800" cy="1230" rx="460" ry="120" fill="url(#fogG)"/></g>
+    <g id="wGhost"></g>
+    <g id="fog2" opacity=".8"><ellipse cx="500" cy="1330" rx="520" ry="120" fill="url(#fogG)"/><ellipse cx="900" cy="1060" rx="300" ry="90" fill="url(#fogG)"/></g>
+    <ellipse id="breath" cx="560" cy="1290" rx="120" ry="70" fill="#dfe6f0" opacity="0" filter="url(#blur20)"/>
+  </g>
+  <rect x="150" y="590" width="780" height="940" fill="none" stroke="#2a1d14" stroke-width="40"/>
+  <path d="M540 590 V1530 M150 1060 H930" stroke="#2a1d14" stroke-width="22"/>
+  <rect x="100" y="1530" width="880" height="60" fill="#3a2a1e" stroke="#000" stroke-width="6"/>
+  <path d="M60 520 Q180 1000 80 1620 L-200 1620 L-200 520Z" fill="#3a1418" stroke="#000" stroke-width="6"/>
+  <path d="M1020 520 Q900 1000 1000 1620 L1280 1620 L1280 520Z" fill="#3a1418" stroke="#000" stroke-width="6"/>
+  <rect x="-200" y="500" width="1480" height="40" fill="#1a1410"/>
+</g>
+
+<!-- UEBERWACHUNGSKAMERA (TV-Bild) -->
+<g id="sCam"><g id="camIn"></g>
+  <g id="camGhost" opacity="0"></g>
+</g>
+
+<!-- SELFIE-KAMERA -->
+<g id="sSelfie">
+  <rect x="-600" y="-600" width="2280" height="3120" fill="#0a0b10"/>
+  <ellipse cx="540" cy="900" rx="600" ry="700" fill="url(#glowB)" opacity=".18"/>
+  <g id="sfGhost"></g>
+  <g id="sfYou"></g>
+  <g fill="none" stroke="#fff" stroke-width="8" opacity=".8"><path d="M90 640 V560 H170 M910 560 H990 V640 M90 1560 V1640 H170 M910 1640 H990 V1560"/></g>
+</g>
+
+<!-- AUFRUF -->
+<g id="sCta">
+  <rect x="-600" y="-600" width="2280" height="3120" fill="url(#ctaG)"/>
+  <ellipse id="ctaGlow" cx="540" cy="1000" rx="520" ry="560" fill="url(#glowR)" opacity=".5"/>
+  <g id="ctaMask"></g>
+  <g id="cBub"><rect x="120" y="1420" width="840" height="150" rx="40" fill="#fff" stroke="#000" stroke-width="8"/><path d="M220 1566 L200 1640 L290 1566Z" fill="#fff" stroke="#000" stroke-width="8"/><rect x="214" y="1562" width="80" height="12" fill="#fff"/>
+    <text id="cTxt" x="170" y="1515" font-size="52" fill="#111"></text></g>
+  <g id="cCall"><rect x="90" y="520" width="900" height="150" rx="36" fill="#1d2436" stroke="#ff2626" stroke-width="5"/>
+    <circle cx="170" cy="595" r="44" fill="#3a4152"/><text x="170" y="613" text-anchor="middle" font-size="52" fill="#cfd6e4">?</text>
+    <text x="240" y="585" font-size="42" fill="#fff">Unbekannt</text><text x="240" y="635" font-size="30" fill="#9aa3b5">ruft an …</text>
+    <circle cx="790" cy="595" r="44" fill="#e53935"/><circle cx="900" cy="595" r="44" fill="#2fbf5a"/></g>
+</g>
+
+</g>
+</svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="tint"></div><div id="scan"></div>
+<div id="topfade"></div><div id="cctv"><span>CAM 1</span><span><i id="recDot"></i> REC</span><span id="camTime">23:50:12</span></div><div id="vig"></div><div id="red"></div><div id="flash"></div><div id="dim"></div>
+<div id="clock"><i></i><span id="clk">23:48</span></div>
+<div id="rules"><h3>DIE 3 REGELN</h3>
+  <div class="row" id="r1"><div class="box"></div><span class="t">Nie auflegen</span></div>
+  <div class="row" id="r2"><div class="box"></div><span class="t">Kein Licht an</span></div>
+  <div class="row" id="r3"><div class="box"></div><span class="t">Antworte ehrlich</span></div>
+</div>
+<div id="sub" class="txt"></div>
+<div id="end" class="txt">Wer kommt als<br><span class="a">Nächstes?</span><small>Folgen für <span class="a">Folge 3</span></small></div>
+<script src="chars.js"></script>
+<script>
+const CH = __CHUNKS__;
+const OFF=0.4;               // Stimme startet 0,4 s nach dem Schnitt aus dem Intro
+const VEND=86.75;            // Ende der Stimme (+Ausklang) -> Endkarte
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ramp = (t,a,b)=>cl((t-a)/(b-a));
+const ease = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const eout = x=>1-Math.pow(1-x,3);
+const pop = (t,a)=>{const x=t-a; if(x<0) return 0; if(x>.25) return 1; return 1+0.16*Math.sin(x/.25*Math.PI)*(1-x/.25)};
+// Bass-Hits (Stimm-Zeit): Maske im Garten, Maske weg, Maske im TV, Hauptdarsteller (lautester)
+const HITS=[[41.77,1.0],[57.93,1.05],[70.70,1.1],[77.96,1.5]];
+// Herzschlag (gleiche Formel wie sfx.py)
+const BEATS=[]; {let b=28.62; while(b<40.9){const x=(b-28.62)/(41.5-28.62); BEATS.push(b); b+=60/(62+63*x);}}
+function shake(t){let x=0,y=0,r=0;for(const [h,s] of HITS){const d=t-h;if(d>=0&&d<.6){const k=s*Math.exp(-d*7)*28;x+=k*Math.sin(d*90);y+=k*Math.cos(d*77);r+=k*.04*Math.sin(d*60)}}return [x,y,r]}
+function flashAmt(t){let f=0;for(const [h,s] of HITS){const d=t-h;if(d>=0)f=Math.max(f,s*.3*Math.exp(-d*10))}return Math.min(f,.6)}
+const scenes=['sRoom','sPhone','sWin','sCam','sSelfie','sCta'];
+function show(name){for(const s of scenes)$(s).style.display=(s===name?'':'none')}
+function setO(id,v){$(id).setAttribute('opacity',v)}
+function focus(sc,fx,fy,px=540,py=960){return [sc,px-fx*sc,py-fy*sc]}
+const cache={}; function put(id,key,fn){if(cache[id]!==key){cache[id]=key;$(id).innerHTML=fn()}}
+
+// Ghostface mit beweglichen Armen (wave: Winken 0..1 Phase, ph: Handy ans Ohr 0..1)
+function GW(o={}){
+  const wv=o.wave||0, ph=o.ph||0;
+  let s=`<path d="M-175 -470 Q-250 -200 -240 0 L240 0 Q250 -200 175 -470 Q0 -545 -175 -470Z" fill="#0f0f13" stroke="#000" stroke-width="8"/>`;
+  s+=`<path d="M-90 -440 Q-120 -220 -110 -20 M60 -440 Q90 -220 80 -30" stroke="#26262f" stroke-width="10" fill="none"/>`;
+  const armP=(d)=>`<path d="${d}" stroke="#000" stroke-width="80" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#16161c" stroke-width="66" stroke-linecap="round" fill="none"/>`;
+  // rechter Arm (Bildseite rechts): winkt
+  const ang=wv?Math.sin(wv*Math.PI*2)*.35:0; const hx=170+300*Math.sin(.55+ang), hy=-420-300*Math.cos(.55+ang)*(o.raise===undefined?1:o.raise);
+  const R=o.raise===0?'M160 -420 Q230 -300 210 -190':`M160 -420 Q${(160+hx)/2+60} ${(-420+hy)/2+40} ${hx} ${hy}`;
+  const rh=o.raise===0?[210,-190]:[hx,hy];
+  // linker Arm: hängend -> Handy am Ohr
+  const lx=-215+(-150+215)*ph, ly=-190+(-640+190)*ph;
+  const L=`M-160 -420 Q${-240+40*ph} ${-300-120*ph} ${lx} ${ly}`;
+  s+=armP(L)+armP(R);
+  s+=`<circle cx="${rh[0]}" cy="${rh[1]}" r="36" fill="#0a0a0a" stroke="#000" stroke-width="6"/>`;
+  s+=`<path d="M-180 -600 Q-190 -880 0 -895 Q190 -880 180 -600 Q175 -480 120 -440 L-120 -440 Q-175 -480 -180 -600Z" fill="#121216" stroke="#000" stroke-width="8"/>`;
+  s+=`<path d="M-140 -610 Q-145 -820 0 -835 Q145 -820 140 -610 Q135 -500 0 -470 Q-135 -500 -140 -610Z" fill="#050507"/>`;
+  s+=`<g transform="rotate(${o.tilt||0} 0 -655)">${ghostMask(0,-655,.82)}</g>`;
+  if(ph>0){ s+=`<g transform="translate(${lx} ${ly}) rotate(${-20*ph})"><rect x="-30" y="-62" width="60" height="118" rx="12" fill="#111" stroke="#000" stroke-width="5"/><rect x="-22" y="-52" width="44" height="96" rx="6" fill="#9ec4ff" opacity="${.4+.5*ph}"/></g>`;
+    s+=`<circle cx="${lx}" cy="${ly+40}" r="36" fill="#0a0a0a" stroke="#000" stroke-width="6"/>`; }
+  else s+=`<circle cx="${lx}" cy="${ly}" r="36" fill="#0a0a0a" stroke="#000" stroke-width="6"/>`;
+  return `<g>${s}</g>`;
+}
+// Überwachungsbild: Wohnzimmer von hinten
+function CAMROOM(){return `
+  <rect x="0" y="0" width="1080" height="1920" fill="#10141f"/>
+  <rect x="0" y="1150" width="1080" height="770" fill="#1a140f"/>
+  <rect x="80" y="640" width="220" height="300" fill="#0b1124" stroke="#2a1d14" stroke-width="10"/>
+  <ellipse cx="540" cy="860" rx="420" ry="300" fill="url(#glowB)" opacity=".55"/>
+  <rect x="360" y="760" width="360" height="220" rx="8" fill="#0b0b0e" stroke="#000" stroke-width="6"/><rect x="372" y="772" width="336" height="196" fill="#3a4a6a"/>
+  <rect x="380" y="985" width="320" height="80" fill="#2a1f18" stroke="#000" stroke-width="5"/>
+  <rect x="120" y="1250" width="840" height="420" rx="60" fill="#3a4660" stroke="#000" stroke-width="9"/>
+  <rect x="80" y="1330" width="120" height="360" rx="40" fill="#455474" stroke="#000" stroke-width="9"/><rect x="880" y="1330" width="120" height="360" rx="40" fill="#455474" stroke="#000" stroke-width="9"/>
+  <path d="M-10 1320 Q540 1260 1090 1320" stroke="#000" stroke-width="0"/>
+  <ellipse cx="540" cy="1300" rx="190" ry="70" fill="#c3611f" stroke="#000" stroke-width="8"/>
+  <circle cx="540" cy="1150" r="128" fill="#5a3a24" stroke="#000" stroke-width="8"/>
+  <path d="M440 1080 Q540 1010 640 1080 M450 1140 Q540 1100 630 1150" stroke="#3f2818" stroke-width="10" fill="none"/>
+  <circle cx="410" cy="1170" r="26" fill="#f3c9a6" stroke="#000" stroke-width="6"/><circle cx="670" cy="1170" r="26" fill="#f3c9a6" stroke="#000" stroke-width="6"/>
+  <path d="M760 1280 L880 1280 L866 1380 L774 1380Z" fill="#f4f1ea" stroke="#000" stroke-width="6"/><path d="M790 1280 h18 l4 100 h-16Z M840 1280 h18 l-4 100 h-16Z" fill="#d32626"/>`}
+$('camIn').innerHTML=CAMROOM(); $('tvCamIn').innerHTML=CAMROOM();
+// Popcorn
+let pp=''; const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+for(let i=0;i<34;i++){const x=320+rnd()*440, y=1500+rnd()*80-Math.sin((x-320)/440*Math.PI)*70; pp+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(20+rnd()*14).toFixed(0)}"/>`}
+$('pops').innerHTML=pp;
+// Wellenform
+let wv='';for(let i=0;i<15;i++) wv+=`<rect id="wb${i}" x="${232-15*13+i*26}" y="380" width="14" height="10" rx="7" fill="#ff3b3b"/>`; $('wave').innerHTML=wv;
+$('ctaMask').innerHTML=ghostMask(540,1000,1.55);
+const gc=$('grain').getContext('2d'); const tiles=[];
+for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
+// wer spricht ins Telefon (Stimm-Zeit): g = Ghostface (rot), y = du (weiß)
+const SPEAK=CH.map(c=>[c.s,c.e,c.g?'g':null]).filter(c=>c[2]).concat([[12.54,14.2,'y'],[54.17,56.1,'y']]);
+
+function setTime(s){
+  const t=s-OFF;     // Stimm-Zeit
+  let sc=1,tx=0,ty=0,scene='sRoom';
+  const drift=[Math.sin(s*.9)*7, Math.cos(s*.7)*5, Math.sin(s*.5)*.5];
+  let rig='translate(0 0)';
+  let rulesOn=false;
+  // ---------- Szenen ----------
+  if(t<8.42 || (t>=59.53&&t<65.18)){ scene='sRoom';
+    const late=t>=59.53;
+    // TV-Zustand
+    setO('tvMenu',late?0:1);
+    const cnt=Math.max(0,Math.ceil(10-(t-6.59)*1.1)); $('tvCount').textContent=t<6.59?'Film startet gleich':`Film startet in 0:${String(cnt).padStart(2,'0')}`;
+    $('tvBar').setAttribute('width',10+490*ramp(t,0,8.4));
+    const stat=late&&t>=62.3&&t<63.6, camOn=late&&t>=63.6;
+    setO('tvStatic',stat?(.85+.15*Math.sin(s*80)):0); $('turb').setAttribute('seed',Math.floor(s*30)%97);
+    setO('tvCam',camOn?ramp(t,63.6,63.9):0);
+    setO('tvOff',late&&t<62.3?1:0);
+    setO('tvGlow',late?(t<62.3?0:stat?.7:.45):.55);
+    setO('roomDark',late?(t<62.3?.62:.35):0);
+    // Hand greift ins Popcorn
+    const g1=Math.sin(Math.PI*ramp(t,1.3,2.3)), g2=Math.sin(Math.PI*ramp(t,4.9,6.1));
+    const g=Math.max(g1,g2)*(late?0:1);
+    $('handR').setAttribute('transform',`translate(${-150*g} ${-120*g})`);
+    $('pops').setAttribute('transform',`translate(0 ${-6*Math.abs(Math.sin(s*9))*g})`);
+    if(t<0){ [sc,tx,ty]=focus(1.35-.35*eout(ramp(s,0,OFF)),540,960); }
+    else if(t<2.98) [sc,tx,ty]=focus(1.0+ease(ramp(t,0,2.9))*.08,540,960);
+    else if(t<4.8) [sc,tx,ty]=focus(1.12,860+ease(ramp(t,2.98,4.0))*-720*(t<3.9?1:1),1000,540,1000);
+    else if(t<6.59) [sc,tx,ty]=focus(1.25+ease(ramp(t,4.8,6.5))*.15,540,1640,540,1250);
+    else [sc,tx,ty]=focus(1.2+ease(ramp(t,6.59,8.4))*.35,540,830,540,900);
+    if(late){
+      if(t<61.65){ const k=ease(ramp(t,59.53,61.5)); [sc,tx,ty]=focus(1.1+k*.05,540+k*120,1000); drift[2]+= -2*k; }
+      else if(t<63.87) [sc,tx,ty]=focus(1.15+ease(ramp(t,61.65,63.8))*.1,540,860,540,960);
+      else [sc,tx,ty]=focus(1.25+ease(ramp(t,63.87,65.18))*1.25,540,830,540,960);
+    }
+  }
+  else if(t<36.46 || (t>=52.95&&t<56.38) || (t>=73.78&&t<77.96)){ scene='sPhone';
+    let st='call';
+    if(t<12.0) st='in'; else if(t>=22.8&&t<23.4) st='end'; else if(t>=23.4&&t<25.4) st='in'; else if(t>=73.78) st='msg';
+    setO('scrIn',st==='in'?1:0); setO('scrCall',st==='call'?1:0); setO('scrEnd',st==='end'?1:0); setO('scrMsg',st==='msg'?1:0);
+    setO('tapA',(t>=11.5&&t<12.0)?1-ramp(t,11.5,12.0):0); $('tapA').setAttribute('r',60+40*ramp(t,11.5,12.0));
+    setO('tapE',(t>=22.4&&t<22.8)?1-ramp(t,22.4,22.8):0); $('tapE').setAttribute('r',60+40*ramp(t,22.4,22.8));
+    const ring=(t>=8.42&&t<11.5)||(t>=23.4&&t<25.4)||(t>=73.85&&t<75.1);
+    const vib=ring?Math.sin(s*110)*6*(Math.sin(s*18)>0?1:0):0;
+    $('phone').setAttribute('transform',`translate(${290+vib} 470)`);
+    const c0=t<23.4?12.0:25.4; const ct=Math.max(0,t-c0); $('callT').textContent=`${Math.floor(ct/60)}:${String(Math.floor(ct%60)).padStart(2,'0')}`;
+    const sp=SPEAK.find(([a,b])=>t>=a&&t<b);
+    for(let i=0;i<15;i++){const h=sp?14+Math.abs(Math.sin(s*17+i*1.7)*Math.cos(s*5+i))*(sp[2]==='g'?95:55):8; const r=$('wb'+i); r.setAttribute('height',h); r.setAttribute('y',380-h/2); r.setAttribute('fill',sp&&sp[2]==='y'?'#ffffff':'#ff3b3b');}
+    // Nachricht
+    setO('notif',ramp(t,73.95,74.2)); setO('chat',t>=75.27?1:0);
+    setO('b1',t>=76.55?1:0); setO('b1',t>=76.55?1:0);
+    const typing=t>=76.9&&t<77.5; setO('dots',typing?1:0); for(let i=0;i<3;i++) setO('d'+i,.4+.6*(Math.floor(s*6+i)%3===0));
+    setO('b2',t>=77.5?1:0);
+    // Kamera
+    if(t>=25.4&&t<36.46){ rulesOn=true; rig='translate(150 600) scale(.72)'; }
+    if(t<10.04) [sc,tx,ty]=focus(1.0+ease(ramp(t,8.42,10))*.06,540,1000);
+    else if(t<11.41) [sc,tx,ty]=focus(1.35,540,920,540,900);
+    else if(t<16.2) [sc,tx,ty]=focus(1.05+ease(ramp(t,11.41,16))*.08,540,1000);
+    else if(t<18.94) [sc,tx,ty]=focus(1.2+ease(ramp(t,16.2,18.9))*.15,540,900,540,1000);
+    else if(t<22.2) [sc,tx,ty]=focus(1.0,540,1000+Math.sin(ramp(t,18.94,19.8)*Math.PI*3)*12);
+    else if(t<23.4) [sc,tx,ty]=focus(1.15,540,1150,540,1000);
+    else if(t<25.4) [sc,tx,ty]=focus(1.0+ease(ramp(t,23.4,24.0))*.2,540,920,540,960);
+    else if(t<36.46){ let pulse=0; for(const b of BEATS){const d=t-b; if(d>=0&&d<.25) pulse=Math.max(pulse,1-d/.25)}
+      [sc,tx,ty]=focus(1.0+pulse*.025,540,960); }
+    else if(t<56.38) [sc,tx,ty]=focus(1.25+ease(ramp(t,52.95,56.3))*.12,540,850,540,960);
+    else if(t<75.27) [sc,tx,ty]=focus(1.0+ease(ramp(t,73.78,75.2))*.1,540,1000);
+    else [sc,tx,ty]=focus(1.2+ease(ramp(t,75.27,77.9))*.18,540,850,540,1000);
+  }
+  else if(t<52.95 || (t>=56.38&&t<59.53)){ scene='sWin';
+    $('fog1').setAttribute('transform',`translate(${Math.sin(s*.25)*90} 0)`); $('fog2').setAttribute('transform',`translate(${-Math.sin(s*.2)*110} 0)`);
+    const gone=t>=57.93;
+    let gk='x';
+    if(t>=41.6&&!gone){
+      if(t<44.08){ const sc0=.38; gk=`far`; put('wGhost',gk,()=>`<g transform="translate(560 1360) scale(${sc0})">${GW({raise:0})}</g>`); }
+      else { const wvp=(t>=46.13&&t<47.66)?(t-46.13)/.55:0; const ph=ease(ramp(t,47.66,48.9)); const raise=(t>=46.13&&t<47.66)?1:0;
+        const tilt=t>=49.8?8*Math.sin(Math.PI*ramp(t,49.8,51.3)):0;
+        gk=`n${raise}${wvp.toFixed(2)}${ph.toFixed(2)}${tilt.toFixed(1)}`;
+        put('wGhost',gk,()=>`<g transform="translate(560 2000) scale(1.25)">${GW({raise,wave:wvp,ph,tilt})}</g>`); }
+    } else put('wGhost','x',()=>'');
+    setO('breath',(t>=44.5&&t<57.93)?(.35+.25*Math.sin(s*2.2)):0);
+    if(t<39.85) [sc,tx,ty]=focus(1.0+ease(ramp(t,36.46,39.8))*.08,540,1060);
+    else if(t<41.77) [sc,tx,ty]=focus(1.12+ease(ramp(t,39.85,41.7))*.2,560,1150);
+    else if(t<43.01) [sc,tx,ty]=focus(1.32,560,1150);
+    else if(t<44.08) [sc,tx,ty]=focus(1.9+ease(ramp(t,43.01,44))*.15,560,1180,540,1100);
+    else if(t<46.13) [sc,tx,ty]=focus(1.0+ease(ramp(t,44.08,46))*.08,540,1100);
+    else if(t<49.8) [sc,tx,ty]=focus(1.1,560,1100);
+    else if(t<52.95) [sc,tx,ty]=focus(1.15+ease(ramp(t,49.8,52.9))*.15,560,1180,540,1100);
+    else if(t<57.93) [sc,tx,ty]=focus(1.25,560,1180,540,1100);
+    else [sc,tx,ty]=focus(1.25-ease(ramp(t,57.93,59.5))*.15,560,1150,540,1100);
+    if(t>=56.38) rulesOn=true;
+  }
+  else if(t<73.78){ scene='sCam';
+    const gk=t<70.52?'x':(t<72.07?'a':'b');
+    put('camGhost',gk,()=>gk==='x'?'':`<g transform="translate(${gk==='a'?790:740} ${gk==='a'?1960:2080}) scale(${gk==='a'?1.2:1.42})">${GHOST({knife:true})}</g>`);
+    setO('camGhost',t<70.52?0:(t<70.7?ramp(t,70.52,70.7):1));
+    $('recDot').style.opacity=Math.floor(s*2)%2?1:.2;
+    const sec=12+Math.floor(t-65.18); $('camTime').textContent=`23:50:${String(sec).padStart(2,'0')}`;
+    if(t<66.49) [sc,tx,ty]=focus(1.0+ease(ramp(t,65.18,66.4))*.05,540,960);
+    else if(t<67.64) [sc,tx,ty]=focus(1.3,540,1400,540,1100);
+    else if(t<68.94) [sc,tx,ty]=focus(1.75,540,1170,540,1050);
+    else if(t<70.7) [sc,tx,ty]=focus(1.45-ease(ramp(t,68.94,70.5))*.25,600,1150,540,1050);
+    else if(t<72.07) [sc,tx,ty]=focus(1.2,620,1150,540,1050);
+    else [sc,tx,ty]=focus(1.3+ease(ramp(t,72.07,73.7))*.25,620,1150,540,1050);
+  }
+  else if(t<79.78){ scene='sSelfie';
+    put('sfGhost','g',()=>`<g transform="translate(840 1520) scale(.95)">${GHOST({})}</g>`);
+    put('sfYou','y',()=>`<g transform="translate(470 2250) scale(1.75)">${YOU({mouth:'scream',eye:{pr:9},brow:'worried',sweat:true})}</g>`);
+    [sc,tx,ty]=focus(1.0+ease(ramp(t,77.96,79.7))*.12,600,1100,540,1050);
+  }
+  else { scene='sCta';
+    const f=Math.sin(s*1.6)*12; $('ctaMask').setAttribute('transform',`translate(0 ${f})`);
+    setO('ctaGlow',.4+.2*Math.sin(s*3));
+    setO('cBub',t>=83.62?1:0); $('cBub').setAttribute('transform',`translate(540 1500) scale(${pop(t,83.62)}) translate(-540 -1500)`);
+    const full='Mein Lieblingsfilm: '; const n=Math.floor(cl((t-83.9)*14,0,full.length)); $('cTxt').textContent=full.slice(0,n)+(Math.floor(s*2)%2?'|':'');
+    const cc=ease(ramp(t,85.3,85.6)); $('cCall').setAttribute('transform',`translate(0 ${-260*(1-cc)})`); setO('cCall',t>=85.3?1:0);
+    const cv=(t>=85.6)?Math.sin(s*110)*5*(Math.sin(s*18)>0?1:0):0; $('cCall').setAttribute('transform',`translate(${cv} ${-260*(1-cc)})`);
+    [sc,tx,ty]=focus(1.0+ease(ramp(t,79.78,86.7))*.1,540,1000);
+  }
+  show(scene);
+  $('rig').setAttribute('transform',rig);
+  // ---------- Regel-Liste ----------
+  const R=$('rules'); R.style.display=rulesOn&&t<VEND?'':'none';
+  R.style.transform=`scale(${t<36.46?pop(t,25.4):1})`;
+  const rv=[[25.49,27.79],[30.48,32.8],[33.54,35.47]];
+  rv.forEach(([a,b],i)=>{const el=$('r'+(i+1)); el.classList.toggle('vis',t>=a); el.classList.toggle('on',t>=b);
+    const x=i===2&&t>=56.38; el.classList.toggle('x',x); el.querySelector('.box').textContent=x?'✕':(t>=b?'✓':'');
+    el.style.transform=x&&t<57.2?`translateX(${Math.sin(s*60)*10}px)`:''; });
+  // ---------- Kamera ----------
+  const [sx,sy,sr]=shake(t);
+  $('cam').setAttribute('transform',`translate(${tx+drift[0]+sx} ${ty+drift[1]+sy}) rotate(${drift[2]+sr} 540 960) scale(${sc})`);
+  // ---------- Overlays ----------
+  $('flash').style.opacity=flashAmt(t);
+  let red=0; for(const [h,k] of HITS){ if(t>=h&&t<h+1.4) red=Math.max(red,.5*k*(1-ramp(t,h,h+1.4))); }
+  for(const b of BEATS){const d=t-b; if(d>=0&&d<.35) red=Math.max(red,.22*(1-d/.35))}
+  $('red').style.opacity=red;
+  const dip = (t>=40.4&&t<41.77) ? ramp(t,40.4,41.6) : 0;
+  $('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) ${40-dip*20}%,rgba(0,0,0,${.85+dip*.1}) 100%)`;
+  $('dim').style.opacity = t>=VEND ? .85*ease(ramp(t,VEND,VEND+.3)) : 0;
+  $('scan').style.opacity = scene==='sCam'?1:0; $('cctv').style.opacity = scene==='sCam'?.9:0; $('rules').style.top = scene==='sWin'?'1330px':'540px'; $('tint').style.opacity = scene==='sCam'?1:0;
+  gc.putImageData(tiles[Math.floor(s*30)%tiles.length],0,0);
+  // Uhr 23:48 -> 23:51
+  const mm=t<20?48:t<44?49:t<66?50:51; $('clk').textContent=`23:${mm}`; $('stTime').textContent=`23:${mm}`;
+  $('clock').style.display=(t>=0.45&&t<VEND)?'':'none'; $('clock').style.transform=`translateX(-50%) scale(${pop(t,0.45)})`;
+  $('clock').querySelector('i').style.opacity=(Math.floor(s*2)%2)?.25:1;
+  // Untertitel
+  let cur=null; for(let i=0;i<CH.length;i++){const c=CH[i], n=CH[i+1]; const end=n?Math.min(n.s-.02,c.e+1.0):Math.min(c.e+.4,VEND); if(t>=c.s-.04&&t<end){cur=c;break}}
+  const sub=$('sub');
+  if(cur){ const ws=cur.w.map(w=>cur.g?w.replace(/[„“]/g,''):w);
+    sub.className='txt'+(cur.g?' g':'');
+    sub.innerHTML=(cur.g?'<span class="lab"><i></i>UNBEKANNT</span><br>':'')+ws.map((w,i)=>(!cur.g&&cur.w[i]===cur.a)?`<span class="a">${w}</span>`:w).join(' ');
+    sub.style.transform=`scale(${pop(t,cur.s-.04)})`; sub.style.opacity=1; }
+  else sub.style.opacity=0;
+  const e=$('end'); e.style.opacity=t>=VEND?1:0; e.style.transform=`scale(${pop(t,VEND)})`;
+}
+window.setTime=setTime;
+</script>
+</body></html>
