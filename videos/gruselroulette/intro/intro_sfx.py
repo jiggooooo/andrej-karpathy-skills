@@ -61,6 +61,20 @@ rise=np.interp(t,[0,.05,2.9,2.98,3.0,DUR],[0,.35,1,1,0,0])
 riser=bpf(rng.standard_normal(N),300,2400)*np.interp(t,[0,1.2,2.96,3.0,DUR],[0,0,1,0,0])**2
 L_[:,0]+=dr*rise*.09+riser*.035; L_[:,1]+=dr*rise*.09+riser*.035
 
+# --- Sirenen (weit weg, verhallt) waehrend das Roulette laeuft, harter Schnitt in die Stille ---
+S=T['siren']
+def siren(P,ph,lo,hi):
+    c=(.5-.5*np.cos(2*np.pi*(t/P+ph)))**.8; f=lo+(hi-lo)*c
+    phase=2*np.pi*np.cumsum(f)/SR
+    w=sum(a*np.sin(k*phase) for k,a in [(1,1),(2,.45),(3,.3),(4,.15),(5,.1)])
+    return lpf(w,1700)
+env_s=np.interp(t,[0,S['start']+.12,S['stop']-.03,S['stop'],DUR],[0,1,1,0,0])
+s1=siren(S['period'],0,300,640); s2=siren(S['period']*1.13,.35,280,600)
+for ch,(a,b) in enumerate([(1,.55),(.6,1)]):
+    sig=(s1*a+s2*b*.7)*env_s
+    sig=room(sig,1.3,1500,.6)
+    L_[:,ch]+=sig/np.abs(sig).max()*.16
+
 # --- Klicks exakt auf den Kartendurchlaeufen ---
 C=T['clicks']
 for k,c in enumerate(C):

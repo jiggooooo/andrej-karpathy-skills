@@ -9,5 +9,5 @@ LOCK=3.20                                                  # kurze Stille, dann 
 INTRO=4.90
 beats=[]; b=1.0; iv=.6
 while b<2.75: beats.append(round(b,3)); b+=iv; iv=max(.4,iv*.88)
-json.dump({'clicks':clicks,'lock':LOCK,'intro':INTRO,'target':len(clicks),'line':0.12,'name':3.36,'beats':beats},open('timing.json','w'))
+json.dump({'clicks':clicks,'lock':LOCK,'intro':INTRO,'target':len(clicks),'line':0.12,'name':3.36,'beats':beats,'siren':{'start':0.0,'stop':2.98,'period':1.5}},open('timing.json','w'))
 print(len(clicks),clicks)

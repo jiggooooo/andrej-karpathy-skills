@@ -37,7 +37,7 @@ window.Intro={
       <linearGradient id="iCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c8" stop-opacity=".45"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient>
       <linearGradient id="iBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0505"/><stop offset=".5" stop-color="#0c0303"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
       <rect x="-600" y="-600" width="2280" height="3120" fill="url(#iBg)"/>
-      <ellipse cx="540" cy="1520" rx="700" ry="90" fill="#2a0808" opacity=".7"/><filter id="iMb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="iMbV" stdDeviation="0 0"/></filter><g id="iStrip" filter="url(#iMb)">`;
+      <ellipse cx="540" cy="1520" rx="700" ry="90" fill="#2a0808" opacity=".7"/><ellipse id="iSiren" cx="540" cy="200" rx="900" ry="700" fill="url(#iAura)" opacity="0"/><filter id="iMb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="iMbV" stdDeviation="0 0"/></filter><g id="iStrip" filter="url(#iMb)">`;
     for(let i=0;i<=TGT+2;i++){ const name=ORDER[((i-TGT+ti)%5+5)%5]; s+=slotSVG(i,name); }
     s+=`</g><g id="iPtr"><rect x="532" y="600" width="16" height="940" fill="#ffd21f" opacity=".85"/><path d="M490 560 L590 560 L540 625Z" fill="#ffd21f" stroke="#000" stroke-width="7"/></g>
       <text x="540" y="365" text-anchor="middle" font-size="150" fill="#fff" stroke="#000" stroke-width="16" paint-order="stroke">GRUSEL</text>
@@ -49,6 +49,7 @@ window.Intro={
     const sel=ease(ramp(t,L,L+.28));
     const v=Math.abs(pos(t+1/60)-pos(t-1/60))*30*PITCH;    // px/s -> Bewegungsunschaerfe
     document.getElementById('iMbV').setAttribute('stdDeviation',`${Math.min(38,v*.007).toFixed(1)} 0`);
+    {const S=T.siren; const c=.5-.5*Math.cos(2*Math.PI*t/S.period); document.getElementById('iSiren').setAttribute('opacity',t<S.stop? (.15+.45*c)*Math.min(1,t/.12):0);}
     document.getElementById('iPtr').setAttribute('opacity',1-ramp(t,L+.05,L+.3));                       // 3,2–3,5 s: Auswahl hervorheben
     for(let i=0;i<=TGT+2;i++){
       const g=document.getElementById('iSlot'+i), x=540+(i-p)*PITCH;
