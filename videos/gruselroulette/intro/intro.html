@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(../fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M,sans-serif;font-weight:800}
+svg{position:absolute;left:0;top:0} svg text{font-family:M,sans-serif;font-weight:800}
+.txt{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.85)}
+.txt .a{color:#ff2626}
+#sub{position:absolute;left:50px;right:50px;top:1180px;text-align:center;font-size:100px;line-height:1.08;transform-origin:50% 50%}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.08;mix-blend-mode:screen}
+#vig,#red,#flash,#dim{position:absolute;inset:0}
+#red{background:radial-gradient(ellipse at 50% 55%,rgba(255,0,0,0) 30%,rgba(190,0,0,.8) 100%);opacity:0}
+#flash{background:#ff2a2a;opacity:0}#dim{background:#000;opacity:0}
+</style></head><body>
+<div id="stage">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="cam"><g id="intro"></g></g></svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="vig"></div><div id="red"></div><div id="flash"></div><div id="dim"></div>
+<div id="sub" class="txt"></div>
+</div>
+<script src="../chars.js"></script>
+<script src="intro.js"></script>
+<script>
+const TIMING=__TIMING__, CFG=__CFG__, LINE=__LINE__;
+Intro.build(document.getElementById('intro'),CFG,TIMING);
+// Untertitel: Frage (aus Alignment) + Monstername beim Einrasten
+const W=LINE.words.filter(w=>w.text.trim()).map(w=>({...w,start:w.start+TIMING.line,end:w.end+TIMING.line}));
+const SUBS=[{s:W[0].start,e:W[2].start-.02,h:`${W[0].text} <span class="a">${W[1].text}</span>`},
+            {s:W[2].start,e:TIMING.lock-.3,h:W.slice(2).map(w=>w.text).join(' ')},
+            {s:TIMING.name,e:TIMING.intro,h:`<span class="a">${CFG.display}</span>`}];
+const gc=document.getElementById('grain').getContext('2d'),tiles=[];
+for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
+const pop=(t,a)=>{const x=t-a;if(x<0)return 0;if(x>.25)return 1;return 1+.18*Math.sin(x/.25*Math.PI)*(1-x/.25)};
+window.setTime=function(t){
+  const r=Intro.set(t);
+  document.getElementById('cam').setAttribute('transform',`translate(${r.tx} ${r.ty}) rotate(${r.rot} 540 960) scale(${r.sc})`);
+  document.getElementById('flash').style.opacity=r.flash; document.getElementById('red').style.opacity=r.red; document.getElementById('dim').style.opacity=r.dim;
+  document.getElementById('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) ${40-r.dip*30}%,rgba(0,0,0,${.85+r.dip*.12}) 100%)`;
+  gc.putImageData(tiles[Math.floor(t*30)%6],0,0);
+  const c=SUBS.find(c=>t>=c.s-.04&&t<c.e), sub=document.getElementById('sub');
+  if(c){sub.innerHTML=c.h; sub.style.opacity=1-r.dim; sub.style.transform=`scale(${pop(t,c.s-.04)*(c===SUBS[2]?1.15:1)})`;} else sub.style.opacity=0;
+};
+</script></body></html>
