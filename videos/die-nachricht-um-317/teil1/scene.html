@@ -1,0 +1,360 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05070c;font-family:M,'Noto Color Emoji',sans-serif;font-weight:800}
+svg{position:absolute;left:0;top:0}
+.txt{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.85)}
+.txt .a{color:#ff2626}
+.txt .e{-webkit-text-stroke:0}
+#sub{position:absolute;left:60px;right:60px;top:330px;text-align:center;font-size:104px;line-height:1.08;letter-spacing:1px;transform-origin:50% 50%}
+#end{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:140px;line-height:1.15;opacity:0;transform-origin:50% 50%}
+#badge{position:absolute;left:50%;top:205px;transform:translateX(-50%);padding:10px 30px 12px;border-radius:40px;
+  background:rgba(0,0,0,.62);border:3px solid rgba(255,38,38,.75);color:#fff;font-size:50px;letter-spacing:3px;display:flex;align-items:center;gap:16px}
+#badge i{width:20px;height:20px;border-radius:50%;background:#ff2626;display:inline-block}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:.10;mix-blend-mode:screen}
+#vig,#red,#flash,#lids,#dim{position:absolute;inset:0;pointer-events:none}
+#red{background:radial-gradient(ellipse at 50% 55%,rgba(255,0,0,0) 30%,rgba(190,0,0,.75) 100%);opacity:0}
+#flash{background:#fff;opacity:0}
+#dim{background:#000;opacity:0}
+#lids div{position:absolute;left:-10%;width:120%;height:55%;background:#000}
+#lt{top:0;border-radius:0 0 50% 50%}#lb{bottom:0;border-radius:50% 50% 0 0}
+</style></head><body>
+<div id="stage">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="blur40"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="pblur"><feGaussianBlur id="pblurv" stdDeviation="0"/></filter>
+  <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a6a9e" stop-opacity=".55"/><stop offset="1" stop-color="#4a6a9e" stop-opacity="0"/></radialGradient>
+  <radialGradient id="phoneglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ec4ff" stop-opacity=".55"/><stop offset="1" stop-color="#9ec4ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b111d"/><stop offset="1" stop-color="#05080e"/></linearGradient>
+  <linearGradient id="blanket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2233"/><stop offset="1" stop-color="#0c111b"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7a8a"/><stop offset="1" stop-color="#3d3442"/></linearGradient>
+  <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d9b0" stop-opacity="0"/><stop offset="1" stop-color="#e8d9b0" stop-opacity=".9"/></linearGradient>
+  <clipPath id="scr"><rect x="24" y="24" width="552" height="1152" rx="58"/></clipPath>
+  <clipPath id="pclip"><rect x="0" y="0" width="400" height="500" rx="26"/></clipPath>
+  <clipPath id="cclip"><rect x="0" y="0" width="485" height="760" rx="30"/></clipPath>
+  <symbol id="photo" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#090c13"/>
+    <rect x="0" y="0" width="400" height="150" fill="#0f1522"/>
+    <rect x="250" y="20" width="70" height="130" fill="#182033"/>
+    <rect x="312" y="20" width="8" height="130" fill="#000"/>
+    <path d="M60 470 L120 150 L280 150 L340 470Z" fill="#232d44"/>
+    <path d="M110 200 Q200 185 290 200 M95 270 Q200 250 305 270 M80 350 Q200 330 320 350" stroke="#151c2c" stroke-width="7" fill="none"/>
+    <ellipse cx="200" cy="330" rx="120" ry="70" fill="url(#phoneglow)"/>
+    <path d="M120 470 Q140 380 185 340 L195 352 Q160 400 160 470Z" fill="#1a2130"/>
+    <path d="M280 470 Q260 380 215 340 L205 352 Q240 400 240 470Z" fill="#1a2130"/>
+    <rect x="182" y="318" width="36" height="26" rx="4" fill="#cfe0ff"/>
+    <ellipse cx="200" cy="470" rx="190" ry="55" fill="#2c3650"/>
+    <ellipse cx="200" cy="440" rx="72" ry="64" fill="#06080c"/>
+    <path d="M140 430 Q170 395 200 392 M150 455 Q190 410 235 405 M175 470 Q215 430 255 440" stroke="#151a24" stroke-width="5" fill="none"/>
+    <text x="388" y="490" text-anchor="end" font-family="M" font-size="30" fill="#ffb347" opacity=".95">03:17</text>
+  </symbol>
+  <!-- card A: you turn around - your bed, something stands next to it -->
+  <symbol id="imgA" viewBox="0 0 485 760">
+    <rect width="485" height="760" fill="#0a0f1a"/>
+    <path d="M0 0 L485 0 L485 430 L0 470Z" fill="#101828"/>
+    <rect x="40" y="330" width="420" height="40" rx="10" fill="#1e2840"/>
+    <path d="M0 520 Q240 470 485 500 L485 760 L0 760Z" fill="#1f2a42"/>
+    <ellipse cx="160" cy="500" rx="120" ry="40" fill="#2c3650"/>
+    <path d="M0 600 Q240 560 485 600" stroke="#141b2c" stroke-width="10" fill="none"/>
+    <ellipse cx="350" cy="160" rx="70" ry="95" fill="#000"/>
+    <path d="M250 560 Q265 270 350 245 Q440 270 455 560Z" fill="#000"/>
+    <ellipse cx="327" cy="150" rx="13" ry="8" fill="#fff"/><ellipse cx="373" cy="150" rx="13" ry="8" fill="#fff"/>
+  </symbol>
+  <!-- card B: the door, a gap of darkness -->
+  <symbol id="imgB" viewBox="0 0 485 760">
+    <rect width="485" height="760" fill="#0a0f1a"/>
+    <rect x="110" y="110" width="270" height="560" fill="#0e1420"/>
+    <rect x="125" y="125" width="240" height="545" fill="#000"/>
+    <polygon points="125,125 320,125 320,670 125,670" fill="#2c3954"/>
+    <circle cx="295" cy="410" r="10" fill="#3a4458"/>
+    <rect x="125" y="662" width="240" height="8" fill="#e8d9b0" opacity=".6"/>
+    <ellipse cx="342" cy="230" rx="8" ry="5" fill="#fff" opacity=".85"/>
+    <path d="M0 690 L485 690 L485 760 L0 760Z" fill="#141a28"/>
+  </symbol>
+</defs>
+
+<g id="cam">
+  <g id="sCeil">
+    <rect width="1080" height="1920" fill="#070b13"/>
+    <path d="M200 500 L760 380 L980 980 L360 1120Z" fill="#26375a" opacity=".35"/>
+    <path d="M470 520 L520 510 L700 1040 L640 1052Z M610 470 L660 460 L860 1000 L800 1012Z" fill="#05080e" opacity=".8"/>
+    <ellipse cx="540" cy="900" rx="120" ry="40" fill="#111827"/>
+    <rect x="532" y="0" width="16" height="870" fill="#0d1320"/>
+    <ellipse cx="540" cy="910" rx="80" ry="22" fill="#1b2436"/>
+  </g>
+  <g id="sStand">
+    <rect width="1080" height="1920" fill="url(#wall)"/>
+    <ellipse id="standGlow" cx="700" cy="1150" rx="520" ry="420" fill="url(#phoneglow)" opacity="0"/>
+    <rect x="80" y="1250" width="920" height="700" fill="#141a26"/>
+    <rect x="80" y="1250" width="920" height="26" fill="#1f2738"/>
+    <g id="clock">
+      <rect x="150" y="1060" width="380" height="200" rx="26" fill="#0a0c11" stroke="#1d2230" stroke-width="6"/>
+      <text x="340" y="1205" text-anchor="middle" font-family="M" font-size="120" fill="#ff2a1a">03:17</text>
+      <ellipse cx="340" cy="1160" rx="240" ry="140" fill="#ff2a1a" opacity=".08"/>
+    </g>
+    <g id="standPhone" transform="translate(640 1190)">
+      <polygon points="0,40 220,10 300,60 70,95" fill="#05060a"/>
+      <polygon id="standScreen" points="10,42 216,15 288,60 76,89" fill="#9ec4ff" opacity="0"/>
+    </g>
+  </g>
+  <g id="sBlanket">
+    <rect width="1080" height="1920" fill="url(#blanket)"/>
+    <path d="M0 700 Q300 640 560 720 Q820 800 1080 700" stroke="#0a0e18" stroke-width="22" fill="none"/>
+    <path d="M0 1300 Q260 1220 540 1300 Q800 1380 1080 1280" stroke="#0a0e18" stroke-width="22" fill="none"/>
+    <ellipse id="blGlow" cx="540" cy="1150" rx="460" ry="560" fill="url(#phoneglow)" opacity="0"/>
+    <g id="blPhone" transform="translate(540 1150) rotate(-12)">
+      <rect x="-190" y="-380" width="380" height="760" rx="48" fill="#06070b"/>
+      <rect id="blScreen" x="-176" y="-366" width="352" height="732" rx="40" fill="#0d1422"/>
+      <g id="blNote" opacity="0">
+        <rect x="-160" y="-200" width="320" height="120" rx="22" fill="#e9eef7" opacity=".92"/>
+        <text x="-140" y="-150" font-family="M" font-size="28" fill="#111">Unbekannt</text>
+        <text x="-140" y="-108" font-family="M" font-size="24" fill="#444">Neue Nachricht</text>
+        <text x="0" y="-250" text-anchor="middle" font-family="M" font-size="76" fill="#dfe8ff">03:17</text>
+      </g>
+    </g>
+  </g>
+  <g id="sDoor">
+    <rect x="-400" width="1880" height="1920" fill="url(#wall)"/>
+    <path d="M-300 500 L80 460 L160 1100 L-220 1160Z" fill="#2b3e66" opacity=".25"/>
+    <rect x="700" y="560" width="440" height="1080" fill="#0e1420"/>
+    <rect x="720" y="580" width="400" height="1060" fill="#000"/>
+    <rect id="gapRect" x="1060" y="580" width="60" height="1060" fill="#000"/>
+    <polygon id="leaf" points="720,580 1120,580 1120,1640 720,1640" fill="#2c3954"/>
+    <circle id="knob" cx="1080" cy="1120" r="16" fill="#3a4458"/>
+    <!-- light from the hallway under the door, with shadows of feet -->
+    <rect id="underLight" x="720" y="1626" width="400" height="16" fill="#f0dfb2" opacity=".55"/>
+    <ellipse id="underGlow" cx="920" cy="1650" rx="300" ry="60" fill="#e8d9b0" opacity=".18"/>
+    <rect id="foot1" x="790" y="1622" width="90" height="24" fill="#000" opacity="0"/>
+    <rect id="foot2" x="930" y="1622" width="90" height="24" fill="#000" opacity="0"/>
+    <path d="M-400 1740 Q300 1680 1480 1760 L1480 1920 L-400 1920Z" fill="#1b2233"/>
+    <path d="M-400 1810 Q300 1750 1480 1830" stroke="#0b0f18" stroke-width="18" fill="none"/>
+  </g>
+  <g id="sPhoto">
+    <rect width="1080" height="1920" fill="#000"/>
+    <use href="#photo" x="0" y="420" width="1080" height="1350"/>
+  </g>
+  <g id="sHands">
+    <rect width="1080" height="1920" fill="#06090f"/>
+    <path d="M0 1200 Q540 1080 1080 1220 L1080 1920 L0 1920Z" fill="#111827" filter="url(#blur8)"/>
+    <ellipse id="hGlow" cx="540" cy="1150" rx="560" ry="700" fill="url(#phoneglow)" opacity=".5"/>
+    <g id="phone" transform="translate(240 600)">
+      <rect x="0" y="0" width="600" height="1200" rx="80" fill="#05060a" stroke="#1c202b" stroke-width="6"/>
+      <g clip-path="url(#scr)">
+        <rect x="24" y="24" width="552" height="1152" fill="#0b1020"/>
+        <g id="lock">
+          <rect x="24" y="24" width="552" height="1152" fill="#0e1630"/>
+          <text x="300" y="300" text-anchor="middle" font-family="M" font-size="150" fill="#e6ecff">03:17</text>
+          <g id="note">
+            <rect x="50" y="430" width="500" height="150" rx="30" fill="#e9eef7" opacity=".93"/>
+            <circle cx="110" cy="505" r="34" fill="#9aa3b5"/>
+            <text x="110" y="518" text-anchor="middle" font-family="M" font-size="36" fill="#fff">?</text>
+            <text x="165" y="490" font-family="M" font-size="32" fill="#111">Unbekannt</text>
+            <text x="165" y="536" font-family="M" font-size="27" fill="#555">1 neue Nachricht</text>
+          </g>
+        </g>
+        <g id="chat" opacity="0">
+          <rect x="24" y="24" width="552" height="1152" fill="#0b0f18"/>
+          <rect x="24" y="24" width="552" height="160" fill="#131826"/>
+          <circle id="avatar" cx="96" cy="118" r="36" fill="#545b6b"/>
+          <text id="avq" x="96" y="131" text-anchor="middle" font-family="M" font-size="38" fill="#fff">?</text>
+          <text id="hname" x="150" y="130" font-family="M" font-size="36" fill="#fff">Unbekannt</text>
+          <g id="b1" opacity="0"><rect x="0" y="220" width="320" height="86" rx="40" fill="#2a3040"/>
+            <text x="32" y="275" font-family="M" font-size="34" fill="#fff">Bist du wach?</text></g>
+          <g id="b2" opacity="0"><rect x="0" y="330" width="410" height="136" rx="40" fill="#2a3040"/>
+            <text x="32" y="388" font-family="M" font-size="34" fill="#fff">Ich sehe, dass</text>
+            <text x="32" y="436" font-family="M" font-size="34" fill="#fff">du wach bist.</text></g>
+          <g id="b3" opacity="0"><rect x="0" y="490" width="360" height="86" rx="40" fill="#5a1218"/>
+            <text x="32" y="545" font-family="M" font-size="34" fill="#fff">Dreh dich nicht um.</text></g>
+          <g id="typing" opacity="0"><rect x="50" y="0" width="300" height="70" rx="35" fill="#2a3040"/>
+            <text id="typtxt" x="82" y="46" font-family="M" font-size="30" fill="#c9cfdc">Schreibt</text>
+            <circle class="dot" cx="245" cy="38" r="8" fill="#c9cfdc"/><circle class="dot" cx="270" cy="38" r="8" fill="#c9cfdc"/><circle class="dot" cx="295" cy="38" r="8" fill="#c9cfdc"/></g>
+          <g id="b4" opacity="0" transform="translate(50 600)">
+            <g clip-path="url(#pclip)" filter="url(#pblur)"><use href="#photo" width="400" height="500"/></g>
+            <rect width="400" height="500" rx="26" fill="none" stroke="#2a3040" stroke-width="6"/>
+          </g>
+        </g>
+      </g>
+      <rect id="scrDim" x="24" y="24" width="552" height="1152" rx="58" fill="#000" opacity="0"/>
+      <path d="M60 40 L220 40 L70 400 Z" fill="#fff" opacity=".04"/>
+    </g>
+    <g id="hands">
+      <path d="M150 1920 L170 1560 Q190 1420 250 1380 L300 1400 L290 1920Z" fill="url(#skin)"/>
+      <path d="M230 1400 Q200 1300 236 1150 Q252 1110 270 1150 L282 1420Z" fill="url(#skin)"/>
+      <path d="M930 1920 L910 1560 Q890 1420 830 1380 L780 1400 L790 1920Z" fill="url(#skin)"/>
+      <path d="M850 1400 Q880 1300 844 1150 Q828 1110 810 1150 L798 1420Z" fill="url(#skin)"/>
+      <path d="M840 1480 Q880 1470 880 1510 Q870 1540 830 1530Z M842 1560 Q884 1552 882 1592 Q870 1620 832 1610Z" fill="#5c4f5f"/>
+      <path d="M240 1480 Q200 1470 200 1510 Q210 1540 250 1530Z M238 1560 Q196 1552 198 1592 Q210 1620 248 1610Z" fill="#5c4f5f"/>
+    </g>
+    <!-- something behind you: its shadow falls over your phone -->
+    <g id="behind" opacity="0">
+      <ellipse id="behindHead" cx="860" cy="560" rx="240" ry="330" fill="#000" stroke="#33405e" stroke-width="10" filter="url(#blur8)"/>
+      <path d="M560 1920 Q600 950 860 860 Q1080 900 1180 1920Z" fill="#000" opacity=".9" filter="url(#blur8)"/>
+    </g>
+  </g>
+  <!-- covers (blanket pulled up) used over the door scene -->
+  <g id="cover" transform="translate(0 2000)">
+    <path d="M-400 200 Q100 60 540 140 Q980 220 1480 80 L1480 2400 L-400 2400Z" fill="#1d263a"/>
+    <path d="M-400 340 Q200 220 540 300 Q900 380 1480 260" stroke="#0b0f18" stroke-width="20" fill="none"/>
+  </g>
+  <!-- SPLIT SCREEN -->
+  <g id="sSplit">
+    <rect width="1080" height="1920" fill="#05070c"/>
+    <g id="cardA" transform="translate(30 620)">
+      <g clip-path="url(#cclip)"><use href="#imgA" width="485" height="760"/></g>
+      <rect id="frA" width="485" height="760" rx="30" fill="none" stroke="#fff" stroke-width="6"/>
+      <rect x="0" y="770" width="485" height="120" rx="26" fill="#000" opacity=".75"/>
+      <text x="242" y="852" text-anchor="middle" font-family="M" font-size="52" fill="#fff"><tspan fill="#ff2626">A</tspan> – Umdrehen</text>
+    </g>
+    <g id="cardB" transform="translate(565 620)">
+      <g clip-path="url(#cclip)"><use href="#imgB" width="485" height="760"/></g>
+      <rect id="frB" width="485" height="760" rx="30" fill="none" stroke="#fff" stroke-width="6"/>
+      <rect x="0" y="770" width="485" height="120" rx="26" fill="#000" opacity=".75"/>
+      <text x="242" y="852" text-anchor="middle" font-family="M" font-size="52" fill="#fff"><tspan fill="#ff2626">B</tspan> – Zur Tür</text>
+    </g>
+  </g>
+</g>
+</svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="vig"></div><div id="red"></div><div id="dim"></div>
+<div id="lids"><div id="lt"></div><div id="lb"></div></div>
+<div id="flash"></div>
+<div id="badge"><i></i><span>03:17</span></div>
+<div id="sub" class="txt"></div>
+<div id="end" class="txt">A oder B? <span class="e">👇</span><br><span class="a">Kommentare</span></div>
+</div>
+<script>
+const CH = __CHUNKS__;
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ramp = (t,a,b)=>cl((t-a)/(b-a));
+const ease = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pop = (t,a)=>{const x=t-a; if(x<0) return 0; if(x>.25) return 1; return 1+0.18*Math.sin(x/.25*Math.PI)*(1-x/.25)};
+const HITS=[[31.64,1],[42.60,1],[54.16,1.1],[59.58,1.2],[64.34,1.25],[76.45,1.6]];
+const END=76.45;
+function shake(t){let x=0,y=0,r=0;for(const [h,s] of HITS){const d=t-h;if(d>=0&&d<.6){const k=s*Math.exp(-d*7)*28;x+=k*Math.sin(d*90);y+=k*Math.cos(d*77);r+=k*.04*Math.sin(d*60)}}return [x,y,r]}
+function flashAmt(t){let f=0;for(const [h,s] of HITS){const d=t-h;if(d>=0)f=Math.max(f,s*.28*Math.exp(-d*10))}return Math.min(f,.6)}
+const scenes=['sCeil','sStand','sBlanket','sDoor','sPhoto','sHands','sSplit'];
+function show(name){for(const s of scenes)$(s).style.display=(s===name?'':'none')}
+function setO(id,v){$(id).setAttribute('opacity',v)}
+function focus(sc,fx,fy,px=540,py=960){return [sc,px-fx*sc,py-fy*sc]}
+const gc=$('grain').getContext('2d'); const tiles=[];
+for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
+const CREAKS=[21.0,22.6,24.36,26.8];
+function setTime(t){
+  let sc=1, tx=0, ty=0, scene='sHands';
+  const drift=[Math.sin(t*.9)*8, Math.cos(t*.7)*6, Math.sin(t*.5)*.6];
+  let lock=1, chat=0, phoneY=600, b1=0,b2=0,b3=0,b4=0, typing=0, typY=330, gap=0, cover=2000, behind=0, scrDim=0;
+  if(t<1.16){scene='sCeil'; [sc,tx,ty]=focus(1.05+t*.04,540,960);}
+  else if(t<2.90){scene='sStand'; [sc,tx,ty]=focus(1.6+ease(ramp(t,1.16,2.9))*.15,340,1160);}
+  else if(t<5.55){scene='sDoor'; const p=ease(ramp(t,2.9,5.5)); [sc,tx,ty]=focus(1.0+(t>=4.4?ease(ramp(t,4.4,5.5))*.08:0),300+p*500,1100,540,1050);}
+  else if(t<7.85){scene='sStand'; [sc,tx,ty]=focus(1.15+ease(ramp(t,5.55,7.8))*.2,740,1220,540,1000);}
+  else if(t<11.62){scene='sHands'; [sc,tx,ty]=focus(1+ease(ramp(t,9.06,10.3))*.12,540,1100,540,1100);
+       if(t>=10.35){lock=0;chat=1;b1=pop(t,10.42);}}
+  else if(t<13.0){scene='sHands'; lock=0;chat=1;b1=1; [sc,tx,ty]=focus(1.05+ease(ramp(t,11.62,13))*.2,460,870,540,1150);}
+  else if(t<13.9){scene='sHands'; lock=0;chat=1;b1=1; phoneY=600+ease(ramp(t,13.02,13.85))*1500;}
+  else if(t<16.1){scene='sBlanket'; [sc,tx,ty]=focus(1.05+(t-13.9)*.03,540,1150,540,1150);}
+  else if(t<18.1){scene='sHands'; lock=0;chat=1;b1=1; typing=t<16.2?1:0; b2=pop(t,16.2); [sc,tx,ty]=focus(1.05+ease(ramp(t,16.2,18))*.08,540,1150,540,1150);}
+  else if(t<27.9){scene='sDoor'; cover=2000-ease(ramp(t,18.12,19.3))*230;
+       let s=1.0; for(const c of CREAKS) if(t>=c) s+=.09;
+       const fy=1150+(s-1)*1200; [sc,tx,ty]=focus(s+(t-18.1)*.004,900,Math.min(fy,1600),540,1150);}
+  else if(t<29.5){scene='sHands'; lock=0;chat=1;b1=1;b2=1; [sc,tx,ty]=focus(1.13+ease(ramp(t,27.9,29.5))*.25,560,1000,540,1100);}
+  else if(t<34.75){scene='sDoor'; cover=1770;
+       const pan=ease(ramp(t,29.56,30.6)); let s=1.0; const fx=340+pan*560;
+       if(t>=31.04) s+= ease(ramp(t,31.04,31.64))*.12;
+       if(t>=31.64){ s+= .28 + ease(ramp(t,31.64,32.3))*.05; gap=60;}
+       if(t>=32.96){ s+= ease(ramp(t,32.96,34.7))*.25; gap=60+ease(ramp(t,32.96,34.5))*45;}
+       [sc,tx,ty]=focus(s,fx,1100,540,1050);}
+  else if(t<44.25){scene='sHands'; lock=0;chat=1;b1=1;b2=1; typY=490;
+       typing=((t>=36.26&&t<38.32)||(t>=39.62&&t<42.6))?1:0; b3=pop(t,42.60);
+       [sc,tx,ty]=focus(1.08+ease(ramp(t,35.5,42.5))*.12+(t>=42.6?.12:0),560,1130,540,1250);}
+  else if(t<50.55){scene='sHands'; lock=0;chat=1;b1=1;b2=1;b3=1; behind=ease(ramp(t,45.8,50.2)); scrDim=ramp(t,44.3,46)*.3;
+       [sc,tx,ty]=focus(1.2+ease(ramp(t,44.25,50.5))*.12,560,1130,540,1250);}
+  else if(t<53.0){scene='sHands'; lock=0;chat=1;b1=1;b2=1;b3=1; b4=ramp(t,50.6,50.9); behind=.95*(1-ramp(t,50.55,50.9));
+       [sc,tx,ty]=focus(1+ease(ramp(t,50.6,52.9))*.08,540,1150,540,1150);}
+  else if(t<54.16){scene='sPhoto'; [sc,tx,ty]=focus(.92+ease(ramp(t,53,54.1))*.08,540,1100,540,1100);}
+  else if(t<60.6){scene='sPhoto';
+       const p=ease(ramp(t,55.78,56.9)), z=ease(ramp(t,58.1,58.8));
+       let fx=540+p*150, fy=1100+p*350; const s=1.1+p*.05+z*.95+(t>=59.58?.25:0);
+       if(z>0){fx=690+220*z; fy=1450+235*z}
+       [sc,tx,ty]=focus(s,fx,fy,540,1000);}
+  else if(t<66.2){scene='sHands'; lock=0;chat=1;b1=1;b2=1;b3=1;b4=1;
+       const z=ease(ramp(t,60.64,62.2)); [sc,tx,ty]=focus(1+z*.45+(t>=64.34?.15:0),420+(t>=64.34?-60:0),720,540,950);}
+  else {scene='sSplit';}
+  show(scene);
+  const [sx,sy,sr]=shake(t);
+  $('cam').setAttribute('transform',`translate(${tx+drift[0]+sx} ${ty+drift[1]+sy}) rotate(${drift[2]+sr} 540 960) scale(${sc})`);
+  // eyelids
+  const open = t<1.16 ? ease(ramp(t,0,.6)) : 1;
+  $('lt').style.transform=`translateY(${-open*100}%)`; $('lb').style.transform=`translateY(${open*100}%)`;
+  // nightstand phone
+  const lit=t>=6.2?1:0; $('standScreen').setAttribute('opacity',lit*.85); $('standGlow').setAttribute('opacity',lit*(.6+.15*Math.sin(t*5)));
+  $('standPhone').setAttribute('transform',`translate(${640+((t>=6.2&&t<7.3)?Math.sin(t*120)*4*(Math.sin((t-6.2)*9)>0?1:0):0)} 1190)`);
+  // blanket phone vibrate
+  const vib=(t>=14.5&&t<15.7)?(Math.sin((t-14.5)*11)>0?1:0):0;
+  $('blPhone').setAttribute('transform',`translate(${540+vib*Math.sin(t*140)*7} ${1150+vib*Math.cos(t*120)*5}) rotate(${-12+vib*Math.sin(t*90)*1.2})`);
+  const blLit=t>=14.5?1:0; setO('blNote',blLit); $('blScreen').setAttribute('fill',blLit?'#1b2a4d':'#0d1422'); setO('blGlow',blLit*.7);
+  // door state
+  $('gapRect').setAttribute('x',1120-gap); $('gapRect').setAttribute('width',gap);
+  $('leaf').setAttribute('points',`720,580 ${1120-gap},580 ${1120-gap},1640 720,1640`); $('knob').setAttribute('cx',1080-gap);
+  // footsteps: shadows break the light under the door after each creak
+  let f1=0,f2=0; CREAKS.forEach((c,i)=>{const d=t-c; if(d>=0&&d<1.3){ if(i%2==0) f1=Math.max(f1,1-d/1.3); else f2=Math.max(f2,1-d/1.3);} });
+  if(t>=26.8&&t<27.9){f1=Math.max(f1,.9);f2=Math.max(f2,.9);}
+  setO('foot1',f1); setO('foot2',f2); setO('underLight', t<29.5 ? .9 : .3);
+  $('cover').setAttribute('transform',`translate(0 ${cover})`); $('cover').style.display=(scene==='sDoor')?'':'none';
+  // phone screens
+  setO('hGlow', .5+behind*.4); setO('lock',lock); setO('chat',chat); setO('behind',behind); setO('scrDim',scrDim);
+  $('phone').setAttribute('transform',`translate(240 ${phoneY})`); $('hands').setAttribute('transform',`translate(0 ${phoneY-600})`);
+  $('note').setAttribute('transform',`translate(0 ${t<7.88?-700:(1-ease(ramp(t,7.88,8.2)))*-300})`);
+  const bt=(id,v)=>{$(id).setAttribute('opacity',v>0?1:0); $(id).setAttribute('transform',`translate(${50+60*(1-Math.min(v,1))} 0)`)};
+  bt('b1',b1);bt('b2',b2);bt('b3',b3); setO('b4',b4);
+  $('pblurv').setAttribute('stdDeviation', t<52.04?14:Math.max(0,14-(t-52.04)*30));
+  setO('typing',typing); $('typing').setAttribute('transform',`translate(0 ${typY})`);
+  $('typtxt').textContent = (t>=36&&t<44) ? 'Schreibt …' : '';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.setAttribute('opacity',(t>=36&&t<44)?0:.35+.65*(Math.sin(t*9-i*1.2)>0?1:0)));
+  // sender name: Unbekannt -> (scramble) -> Du
+  let nm='Unbekannt', nmo=1;
+  if(t>=60.64&&t<62.26){ const k=Math.floor(t*14); nm= (k%3===0)?'Unbekannt':(k%3===1?'Unbek…':'Unbe'); }
+  else if(t>=62.26&&t<64.34){ nm='Unbekannt'; nmo=1-ramp(t,62.3,63.6); }
+  else if(t>=64.34){ nm='Du'; nmo=1; }
+  $('hname').textContent=nm; $('hname').setAttribute('opacity',nmo);
+  $('avatar').setAttribute('fill', t>=64.34?'#b3121c':'#545b6b'); $('avq').textContent = t>=64.34?'D':'?';
+  // split screen
+  if(scene==='sSplit'){
+    const inA=ease(ramp(t,66.24,66.8)), inB=ease(ramp(t,66.45,67.0));
+    const hiA = (t>=68.36&&t<70.4)?1:0, hiB=(t>=70.4&&t<72.84)?1:0, both=(t>=72.84)?1:0;
+    const pul = 1+.02*Math.sin(t*6)*both;
+    const sA = (1+.06*hiA)*pul, sB=(1+.06*hiB)*pul;
+    $('cardA').setAttribute('transform',`translate(${30-(1-inA)*600} 620) translate(242 380) scale(${sA}) translate(-242 -380)`);
+    $('cardB').setAttribute('transform',`translate(${565+(1-inB)*600} 620) translate(242 380) scale(${sB}) translate(-242 -380)`);
+    $('frA').setAttribute('stroke', hiA?'#ff2626':'#fff'); $('frB').setAttribute('stroke', hiB?'#ff2626':'#fff');
+    setO('cardA', hiB?.45:1); setO('cardB', hiA?.45:1);
+  }
+  // overlays
+  $('flash').style.background='#fff'; $('flash').style.opacity=flashAmt(t);
+  if(t>=60.1&&t<60.6){$('flash').style.background='#000';$('flash').style.opacity=ramp(t,60.1,60.55);}
+  let red=0; for(const b of [27.96,28.4,28.84,29.28]){const d=t-b; if(d>=0&&d<.4) red=Math.max(red,(1-d/.4)*.8)}
+  if(t>=42.6&&t<44.25) red=Math.max(red,.35*(1-ramp(t,42.6,44.25)));
+  if(t>=59.58&&t<60.6) red=Math.max(red,.7*(1-ramp(t,59.58,60.6)));
+  if(t>=64.34&&t<66.2) red=Math.max(red,.5*(1-ramp(t,64.34,66.2)));
+  if(t>=END) red=Math.max(red,.4*Math.exp(-(t-END)*1.2));
+  $('red').style.opacity=red;
+  const dip = t<31.64 ? ramp(t,30.8,31.6) : 0;
+  const breathe = (t>=45.8&&t<50.55) ? (.5+.5*Math.sin((t-45.8)*2.6))*.12 : 0;
+  $('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) ${38-dip*22-breathe*80}%,rgba(0,0,0,${.88+dip*.1}) 100%)`;
+  $('dim').style.opacity = t>=END ? .78*ease(ramp(t,END,END+.3)) : 0;
+  gc.putImageData(tiles[Math.floor(t*30)%tiles.length],0,0);
+  $('badge').querySelector('i').style.opacity = (Math.floor(t*2)%2)?.25:1;
+  // subtitles
+  let cur=null; for(let i=0;i<CH.length;i++){const c=CH[i], n=CH[i+1]; const end=n?Math.min(n.s-.02,c.e+1.1):Math.min(c.e+.3,END); if(t>=c.s-.04&&t<end){cur=c;break}}
+  const sub=$('sub');
+  if(cur){ sub.innerHTML=cur.w.map(w=>w===cur.a?`<span class="a">${w}</span>`:w).join(' '); sub.style.transform=`scale(${pop(t,cur.s-.04)})`; sub.style.opacity=1;}
+  else sub.style.opacity=0;
+  const e=$('end'); e.style.opacity = t>=END?1:0; e.style.transform=`scale(${pop(t,END)})`;
+}
+window.setTime=setTime;
+</script>
+</body></html>
