@@ -73,7 +73,7 @@ s1=siren(S['period'],0,300,640); s2=siren(S['period']*1.13,.35,280,600)
 for ch,(a,b) in enumerate([(1,.55),(.6,1)]):
     sig=(s1*a+s2*b*.7)*env_s
     sig=room(sig,1.3,1500,.6)
-    L_[:,ch]+=sig/np.abs(sig).max()*.16
+    L_[:,ch]+=sig/np.abs(sig).max()*.34
 
 # --- Klicks exakt auf den Kartendurchlaeufen ---
 C=T['clicks']
