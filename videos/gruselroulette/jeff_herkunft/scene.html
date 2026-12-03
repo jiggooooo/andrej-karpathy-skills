@@ -1,0 +1,330 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05070c;font-family:M,sans-serif;font-weight:800}
+svg{position:absolute;left:0;top:0} svg text{font-family:M,sans-serif;font-weight:800}
+.txt{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.85)}
+.txt .a{color:#ff2626}
+#sub{position:absolute;left:40px;right:40px;top:250px;text-align:center;font-size:98px;line-height:1.06;transform-origin:50% 0}
+#sub.g{color:#ff2626}
+#sub .lab{display:inline-block;font-size:34px;letter-spacing:4px;color:#fff;-webkit-text-stroke:0;background:rgba(0,0,0,.72);border:3px solid #ff2626;border-radius:30px;padding:6px 22px 8px;margin-bottom:14px;text-shadow:none}
+#sub.kid .lab{border-color:#fff}#sub.kid .lab i{background:#fff}
+#sub .lab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff2626;margin-right:12px;vertical-align:middle}
+#end{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:120px;line-height:1.15;opacity:0;transform-origin:50% 50%}
+#end small{display:block;font-size:76px;margin-top:60px}
+#clock{position:absolute;top:150px;left:50%;transform:translateX(-50%);padding:6px 28px 10px;border-radius:40px;background:rgba(0,0,0,.66);border:3px solid rgba(255,38,38,.85);color:#fff;font-size:46px;letter-spacing:3px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#clock i{width:18px;height:18px;border-radius:50%;background:#ff2626;display:inline-block}
+#rules{position:absolute;left:70px;right:70px;top:1270px;padding:18px 30px 22px;border-radius:26px;background:rgba(8,8,12,.88);border:4px solid #ff2626;color:#fff;transform-origin:50% 0}
+#rules h3{margin:0 0 10px;font-size:40px;letter-spacing:6px;color:#ff2626;text-align:center}
+.row{display:flex;align-items:center;gap:24px;font-size:52px;height:84px}
+.box{width:58px;height:58px;border:5px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:48px;flex:none}
+.row.on .box{background:#ff2626;border-color:#ff2626}
+.row .t{opacity:.25} .row.vis .t{opacity:1}
+.row.hl{background:rgba(255,38,38,.22);border-radius:14px}
+.row.x .box{background:#000;border-color:#ff2626;color:#ff2626}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;opacity:.08;mix-blend-mode:screen}
+#vig,#red,#flash,#dim{position:absolute;inset:0;pointer-events:none}
+#red{background:radial-gradient(ellipse at 50% 55%,rgba(255,0,0,0) 30%,rgba(190,0,0,.8) 100%);opacity:0}
+#flash{background:#fff;opacity:0}
+#dim{background:#000;opacity:0}
+#topfade{position:absolute;left:0;right:0;top:0;height:1000px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.36) 25%,rgba(0,0,0,.16) 55%,rgba(0,0,0,0))}
+#loc{position:absolute;top:150px;left:50%;transform:translateX(-50%);padding:6px 28px 10px;border-radius:40px;background:rgba(0,0,0,.66);border:3px solid rgba(255,38,38,.85);color:#fff;font-size:44px;letter-spacing:4px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#loc i{width:18px;height:18px;border-radius:50%;background:#ff2626;display:inline-block}
+#end small{font-size:64px}
+</style></head><body>
+<div id="stage">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+  <radialGradient id="glowW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9ec4ff" stop-opacity=".7"/><stop offset="1" stop-color="#9ec4ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3030" stop-opacity=".75"/><stop offset="1" stop-color="#ff3030" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowO" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe39a" stop-opacity="1"/><stop offset=".35" stop-color="#ff9a2a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05081a"/><stop offset="1" stop-color="#1f2945"/></linearGradient>
+  <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2e8"/><stop offset="1" stop-color="#d9ecff"/></linearGradient>
+  <linearGradient id="hookBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0507"/><stop offset=".6" stop-color="#0c0203"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <linearGradient id="doorLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="cam">
+  <g id="sHook"><rect x="-600" y="-600" width="2280" height="3120" fill="url(#hookBg)"/><ellipse id="hookGlow" cx="540" cy="1150" rx="760" ry="900" fill="url(#glowR)" opacity=".3"/><g id="hookFace"></g></g>
+  <g id="sTown"></g>
+  <g id="sYard"><g id="yardBg"></g><g id="yardPeople"></g><g id="yardFx"></g></g>
+  <g id="sCops"></g>
+  <g id="sParty"><g id="partyBg"></g><g id="partyPeople"></g><g id="partyFront"></g></g>
+  <g id="sClose"></g>
+  <g id="sHosp"><g id="hospBg"></g><g id="hospPeople"></g></g>
+  <g id="sHall"></g>
+  <g id="sGrin"><rect x="-600" y="-600" width="2280" height="3120" fill="#050506"/><ellipse id="grinGlow" cx="540" cy="1050" rx="760" ry="900" fill="url(#glowR)" opacity=".35"/><g id="grinFace"></g></g>
+  <g id="sParents"><g id="parBg"></g><g id="parPeople"></g><g id="parDoor"></g></g>
+  <g id="sLiu"><g id="liuBg"></g><g id="liuPeople"></g><g id="liuFace"></g></g>
+  <g id="sNight"><g id="nightBg"></g><g id="nightJeff"></g></g>
+  <g id="sCta"><rect x="-600" y="-600" width="2280" height="3120" fill="#0a0204"/><ellipse cx="540" cy="1200" rx="800" ry="700" fill="url(#glowR)" opacity=".35"/><g id="ctaLine"></g><g id="ctaBub"></g></g>
+</g>
+</svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="topfade"></div><div id="vig"></div><div id="red"></div><div id="flash"></div><div id="dim"></div>
+<div id="loc"><i></i><span id="locT"></span></div>
+<div id="sub" class="txt"></div>
+<div id="end" class="txt">Wer kommt als<br><span class="a">Nächstes?</span><small>Schreib's in die <span class="a">Kommentare</span></small></div>
+<script src="chars.js"></script>
+<script src="chars_hd.js"></script>
+<script>
+const CH = __CHUNKS__;
+const OFF=0.4;     // Stimme startet 0,4 s nach dem Schnitt aus dem Intro
+const VEND=84.0;   // Ende der Stimme -> Endkarte (Stimm-Zeit)
+const DEATH=73.70; // „Geh … schlafen.“ -> Schwarzbild + Stille bis 75,5
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ramp = (t,a,b)=>cl((t-a)/(b-a));
+const ease = x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pop = (t,a)=>{const x=t-a; if(x<0) return 0; if(x>.25) return 1; return 1+0.16*Math.sin(x/.25*Math.PI)*(1-x/.25)};
+// Bass-Hits (Stimm-Zeit) – gleiche Liste in sfx.py
+const HITS=[[2.2,.9],[12.53,.6],[18.47,1.1],[24.35,.8],[31.83,.6],[33.74,1.2],[40.2,.9],[41.16,.8],[48.24,1.0],[53.23,.9],[56.89,.9],[61.8,1.1],[67.78,1.2],[DEATH,1.6]];
+function shake(t){let x=0,y=0,r=0;for(const [h,s] of HITS){const d=t-h;if(d>=0&&d<.6){const k=s*Math.exp(-d*7)*28;x+=k*Math.sin(d*90);y+=k*Math.cos(d*77);r+=k*.04*Math.sin(d*60)}}return [x,y,r]}
+function flashAmt(t){let f=0;for(const [h,s] of HITS){if(h===DEATH)continue;const d=t-h;if(d>=0)f=Math.max(f,s*.3*Math.exp(-d*10))}return Math.min(f,.6)}
+const scenes=['sHook','sTown','sYard','sCops','sParty','sClose','sHosp','sHall','sGrin','sParents','sLiu','sNight','sCta'];
+function show(name){for(const s of scenes)$(s).style.display=(s===name?'':'none')}
+function setO(id,v){$(id).setAttribute('opacity',v)}
+function focus(sc,fx,fy,px=540,py=960){return [sc,px-fx*sc,py-fy*sc]}
+const cache={}; function put(id,key,fn){if(cache[id]!==key){cache[id]=key;$(id).innerHTML=fn()}}
+const at=(svg,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})${extra}">${svg}</g>`;
+
+// ---------- Figuren ----------
+const JN=o=>person(Object.assign({hood:true,hair:'messy',hairCol:'#5a3a24',top:'#3b6fd0',topDark:'#2c56a8'},o));          // Jeff vorher
+const JW=o=>person(Object.assign({hair:'messy',hairCol:'#0b0b0d',skin:'#f1f0ea',blush:false,top:'#a9c7d9',topDark:'#86a6b8'},o)); // Jeff nach dem Feuer
+const LIU=o=>person(Object.assign({hair:'short',hairCol:'#1d1410',top:'#6f7f34',topDark:'#56632a',pants:'#30343c'},o));
+const RANDY=o=>person(Object.assign({hair:'short',hairCol:'#c9541f',top:'#1e1e22',topDark:'#111',pants:'#3a3f4a',brow:'angry',mouth:'smile'},o));
+const KEITH=o=>person(Object.assign({hair:'messy',hairCol:'#e0b04a',top:'#8a1f2a',topDark:'#6a1620',brow:'angry',mouth:'smile'},o));
+const TROY=o=>person(Object.assign({hair:'short',hairCol:'#2a1a12',skin:'#b07a52',top:'#2e5a3a',topDark:'#21442b',brow:'angry',mouth:'flat'},o));
+function tagSVG(x,y,txt){return `<g transform="translate(${x} ${y})"><rect x="${-24-txt.length*13}" y="-38" width="${48+txt.length*26}" height="70" rx="35" fill="#000" opacity=".82" stroke="#fff" stroke-width="4"/><text x="0" y="12" text-anchor="middle" font-size="38" fill="#fff">${txt}</text></g>`}
+function bandage(u){ // Kopfverband; u = wie weit abgewickelt (0..1)
+  if(u>=1) return ''; let s=`<g opacity="${1-u*.3}"><clipPath id="bdc"><circle cx="0" cy="-600" r="160"/></clipPath><g clip-path="url(#bdc)">`;
+  const n=9; for(let i=0;i<n;i++){ if(i/n<u) continue; const y=-770+i*40; s+=`<path d="M-170 ${y} Q0 ${y+(i%2?18:-18)} 170 ${y+8} L170 ${y+44} Q0 ${y+44+(i%2?18:-18)} -170 ${y+40}Z" fill="${i%2?'#f2ede2':'#e6dfd0'}" stroke="#b8ad98" stroke-width="3"/>`;}
+  s+=`</g><circle cx="0" cy="-600" r="${152}" fill="none" stroke="#111" stroke-width="7"/>`;
+  if(u<.6) s+=`<ellipse cx="-58" cy="-590" rx="26" ry="10" fill="#111"/><ellipse cx="58" cy="-590" rx="26" ry="10" fill="#111"/>`;
+  if(u>0) s+=`<path d="M150 -560 q60 120 20 260 q-20 80 30 160" stroke="#efe9dc" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M150 -560 q60 120 20 260 q-20 80 30 160" stroke="#b8ad98" stroke-width="3" fill="none"/>`;
+  return s+'</g>'}
+function smoke(t){let s='';for(let i=0;i<5;i++){const x=-120+i*60, y=-800-((t*60+i*37)%160);s+=`<circle cx="${x+Math.sin(t*2+i)*14}" cy="${y}" r="${18+((t*60+i*37)%160)/8}" fill="#9aa0a8" opacity="${.35*(1-((t*60+i*37)%160)/160)}"/>`}return s}
+
+// ---------- Hintergründe ----------
+function TOWN(){let s=`<rect x="-600" y="-600" width="2280" height="2100" fill="url(#skyDay)"/><circle cx="880" cy="300" r="80" fill="#fff3b0"/>
+  <g fill="#9ab88a" stroke="#000" stroke-width="6"><path d="M-600 1180 Q0 1000 600 1160 Q1200 1040 1700 1170 V1500 H-600Z"/></g>
+  <rect x="-600" y="1460" width="2280" height="1100" fill="#7d9c5e"/><rect x="-600" y="1560" width="2280" height="220" fill="#8d8a86"/><path d="M-600 1670 H1700" stroke="#f2f2f2" stroke-width="10" stroke-dasharray="60 50"/>
+  <g transform="translate(60 0)"><rect x="40" y="980" width="520" height="500" fill="#e6d3b3" stroke="#000" stroke-width="9"/><path d="M0 1000 L300 760 L600 1000Z" fill="#b0483a" stroke="#000" stroke-width="9"/>
+   <rect x="100" y="1080" width="120" height="120" fill="#9fc3e0" stroke="#000" stroke-width="7"/><rect x="380" y="1080" width="120" height="120" fill="#9fc3e0" stroke="#000" stroke-width="7"/><rect x="250" y="1280" width="100" height="200" fill="#6b4a2e" stroke="#000" stroke-width="7"/></g>
+  <g transform="translate(700 1250)"><rect x="0" y="0" width="420" height="230" rx="20" fill="#f4f4f4" stroke="#000" stroke-width="8"/><rect x="420" y="70" width="150" height="160" rx="16" fill="#f4f4f4" stroke="#000" stroke-width="8"/><rect x="440" y="90" width="90" height="60" fill="#9fc3e0" stroke="#000" stroke-width="5"/>
+   <text x="210" y="135" text-anchor="middle" font-size="64" fill="#c0392b">UMZUG</text><circle cx="90" cy="235" r="44" fill="#222" stroke="#000" stroke-width="7"/><circle cx="470" cy="235" r="44" fill="#222" stroke="#000" stroke-width="7"/>
+   <rect x="40" y="-60" width="110" height="80" fill="#c9a46a" stroke="#000" stroke-width="6"/><rect x="170" y="-40" width="90" height="60" fill="#b8925a" stroke="#000" stroke-width="6"/></g>
+  <g transform="translate(-520 900)"><rect x="0" y="80" width="420" height="500" fill="#c98a5a" stroke="#000" stroke-width="9"/><rect x="0" y="40" width="420" height="60" fill="#8a5a3a" stroke="#000" stroke-width="8"/><text x="210" y="84" text-anchor="middle" font-size="44" fill="#fff">SCHULE</text>
+   <rect x="40" y="160" width="90" height="100" fill="#9fc3e0" stroke="#000" stroke-width="6"/><rect x="165" y="160" width="90" height="100" fill="#9fc3e0" stroke="#000" stroke-width="6"/><rect x="290" y="160" width="90" height="100" fill="#9fc3e0" stroke="#000" stroke-width="6"/></g>`;
+  return s}
+function YARD(){let s=`<rect x="-600" y="-600" width="2280" height="2100" fill="#c4a27e"/><rect x="-600" y="600" width="2280" height="900" fill="#b18c66"/>`;
+  for(let y=620;y<1480;y+=70) for(let x=-600+((y/70)%2)*70;x<1700;x+=140) s+=`<rect x="${x}" y="${y}" width="136" height="66" fill="none" stroke="#8f6c4c" stroke-width="4"/>`;
+  s+=`<rect x="-600" y="1470" width="2280" height="1100" fill="#7b7f86"/><path d="M-600 1480 H1700" stroke="#000" stroke-width="8"/>
+   <g stroke="#2a2a2a" stroke-width="6"><path d="M-600 1000 H1700 M-600 1460 H1700"/>${Array.from({length:40},(_,i)=>`<path d="M${-600+i*60} 1000 V1460"/>`).join('')}</g>
+   <path d="M60 640 Q120 600 150 700 Q170 760 230 690" stroke="#e0303a" stroke-width="10" fill="none"/><text x="140" y="800" font-size="70" fill="#3a6fd0" transform="rotate(-8 140 800)">YO</text>`;
+  return s}
+function PARTYBG(){let s=`<rect x="-600" y="-600" width="2280" height="2100" fill="url(#sky)"/><circle cx="880" cy="300" r="60" fill="#dfe6f8"/><circle cx="880" cy="300" r="200" fill="url(#glowB)"/>
+  <rect x="-600" y="1380" width="2280" height="1200" fill="#1d3a22"/><path d="M-600 1380 H1700" stroke="#000" stroke-width="8"/>
+  <g fill="#0c1a10" stroke="#000" stroke-width="6"><rect x="-600" y="1080" width="2280" height="300"/>${Array.from({length:30},(_,i)=>`<rect x="${-600+i*80}" y="1050" width="60" height="330" rx="20" fill="#2a1d14"/>`).join('')}</g>
+  <path d="M-200 760 Q540 900 1280 760" stroke="#222" stroke-width="5" fill="none"/>`;
+  for(let i=0;i<13;i++){const x=-200+i*115, y=760+Math.sin(i/12*Math.PI)*120; const c=['#ffd27a','#ff6b6b','#7ad1ff','#9dff7a'][i%4];
+    s+=`<circle cx="${x}" cy="${y+18}" r="14" fill="${c}"/><circle cx="${x}" cy="${y+18}" r="46" fill="url(#glowW)" opacity=".55"/>`}
+  s+=`<g transform="translate(540 1520)"><rect x="-260" y="-40" width="520" height="40" fill="#f2f2f2" stroke="#000" stroke-width="6"/><rect x="-240" y="0" width="20" height="160" fill="#6b4a2e"/><rect x="220" y="0" width="20" height="160" fill="#6b4a2e"/>
+   <rect x="-90" y="-140" width="180" height="100" rx="14" fill="#f6d6e6" stroke="#000" stroke-width="6"/><rect x="-90" y="-110" width="180" height="20" fill="#e0577a"/><rect x="-6" y="-185" width="12" height="45" fill="#7ad1ff" stroke="#000" stroke-width="3"/><ellipse cx="0" cy="-196" rx="9" ry="14" fill="#ffcf4a"/></g>`;
+  for(const [x,y,c] of [[60,980,'#e0303a'],[150,930,'#3b6fd0'],[930,960,'#f2c230'],[1010,1010,'#2e9a4a']]) s+=`<path d="M${x} ${y+70} Q${x+10} ${y+200} ${x-6} ${y+330}" stroke="#ddd" stroke-width="3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="52" ry="64" fill="${c}" stroke="#000" stroke-width="6"/><ellipse cx="${x-16}" cy="${y-20}" rx="12" ry="18" fill="#fff" opacity=".45"/>`;
+  s+=`<g transform="translate(960 1060)"><rect x="-10" y="0" width="200" height="320" fill="#3a2a1e" stroke="#000" stroke-width="7"/><path d="M0 40 H180 M0 160 H180 M0 280 H180" stroke="#2a1d14" stroke-width="10"/></g>`;
+  return s}
+function HOSPBG(){return `<rect x="-600" y="-600" width="2280" height="2100" fill="#cfe0e2"/><rect x="-600" y="1400" width="2280" height="1200" fill="#9fb3b5"/><path d="M-600 1400 H1700" stroke="#000" stroke-width="8"/>
+  <rect x="640" y="520" width="320" height="380" fill="#1f2945" stroke="#000" stroke-width="12"/><path d="M800 520 V900 M640 710 H960" stroke="#000" stroke-width="8"/><circle cx="880" cy="600" r="30" fill="#dfe6f8"/>
+  <g id="mon" transform="translate(110 620)"><rect x="0" y="0" width="300" height="220" rx="16" fill="#222" stroke="#000" stroke-width="8"/><rect x="20" y="20" width="260" height="150" fill="#06140a"/><path id="monLine" d="" stroke="#3dff7a" stroke-width="5" fill="none"/><text x="150" y="205" text-anchor="middle" font-size="30" fill="#3dff7a">♥ 72</text><rect x="140" y="220" width="20" height="560" fill="#888"/></g>
+  <g transform="translate(540 1440)"><rect x="-380" y="-160" width="760" height="70" rx="16" fill="#f7f7f7" stroke="#000" stroke-width="8"/><rect x="-400" y="-100" width="800" height="120" rx="12" fill="#e8eef0" stroke="#000" stroke-width="8"/><rect x="-420" y="-420" width="40" height="460" fill="#aab" stroke="#000" stroke-width="6"/><rect x="380" y="-300" width="40" height="340" fill="#aab" stroke="#000" stroke-width="6"/></g>`}
+function HALL(o={}){const gap=o.gap||0;return `<rect x="-600" y="-600" width="2280" height="3120" fill="#0a0b12"/>
+  <rect x="300" y="300" width="520" height="1300" fill="#151620" stroke="#000" stroke-width="10"/><rect x="-600" y="1600" width="2280" height="900" fill="#14100c"/>
+  <rect x="340" y="340" width="440" height="1260" fill="#2a2228" stroke="#000" stroke-width="8"/><path d="M780 340 L${780-gap*60} 360 L${780-gap*60} 1580 L780 1600Z" fill="#ffe6a8" opacity=".85"/>
+  <text x="560" y="520" text-anchor="middle" font-size="48" fill="#6a6a78">BAD</text>
+  <path d="M340 1600 H780" stroke="#ffe6a8" stroke-width="14" opacity=".9"/><path d="M300 1610 L860 1610 L1100 2000 L60 2000Z" fill="#ffe6a8" opacity=".18"/>
+  <ellipse cx="560" cy="960" rx="600" ry="900" fill="url(#glowB)" opacity=".08"/>`}
+function PARBG(){return `<rect x="-600" y="-600" width="2280" height="3120" fill="#0b0d16"/><rect x="-600" y="1380" width="2280" height="1200" fill="#141218"/>
+  <rect x="80" y="560" width="300" height="380" fill="#1b2340" stroke="#000" stroke-width="10"/><circle cx="300" cy="650" r="26" fill="#dfe6f8"/><path d="M230 560 V940 M80 750 H380" stroke="#000" stroke-width="7"/>
+  <g transform="translate(330 1360)"><rect x="-300" y="-330" width="40" height="380" fill="#3a2a1e" stroke="#000" stroke-width="7"/><rect x="-300" y="-120" width="640" height="160" rx="16" fill="#4a3a5a" stroke="#000" stroke-width="8"/><rect x="-280" y="-140" width="600" height="40" rx="12" fill="#ddd" stroke="#000" stroke-width="6"/></g>
+  <rect x="740" y="300" width="300" height="1100" fill="#06070c" stroke="#000" stroke-width="10"/>`}
+function LIUBG(){return `<rect x="-600" y="-600" width="2280" height="3120" fill="#090b14"/><rect x="-600" y="1500" width="2280" height="1100" fill="#12100e"/>
+  <rect x="620" y="460" width="300" height="360" fill="#1b2340" stroke="#000" stroke-width="10"/><circle cx="840" cy="540" r="24" fill="#dfe6f8"/><path d="M770 460 V820 M620 640 H920" stroke="#000" stroke-width="7"/>
+  <g transform="translate(560 1380)"><rect x="-460" y="-60" width="920" height="150" rx="14" fill="#3a2a1e" stroke="#000" stroke-width="8"/><rect x="-470" y="-260" width="40" height="350" fill="#3a2a1e" stroke="#000" stroke-width="7"/></g>
+  <ellipse cx="560" cy="1000" rx="700" ry="900" fill="url(#glowB)" opacity=".12"/>`}
+function NIGHTSTREET(t){let s=`<rect x="-600" y="-600" width="2280" height="2300" fill="url(#sky)"/><circle cx="880" cy="320" r="60" fill="#dfe6f8"/><circle cx="880" cy="320" r="220" fill="url(#glowB)"/>
+  <rect x="-600" y="1500" width="2280" height="1100" fill="#14161c"/><path d="M-600 1700 H1700" stroke="#3a3d44" stroke-width="10" stroke-dasharray="60 50"/>`;
+  const H=[[-560,'#2a2630'],[-180,'#2c2a36'],[200,'#2a2630'],[580,'#2e2834'],[960,'#2a2630'],[1340,'#2c2a36']];
+  H.forEach(([x,c],i)=>{s+=`<rect x="${x}" y="1050" width="330" height="450" fill="${c}" stroke="#000" stroke-width="8"/><path d="M${x-20} 1070 L${x+165} 880 L${x+350} 1070Z" fill="#1d1a22" stroke="#000" stroke-width="8"/>`;
+    const lit=t<i*0.7+.3; for(const dx of [40,200]){s+=`<rect x="${x+dx}" y="1150" width="90" height="110" fill="${lit?'#ffd27a':'#0c0e16'}" stroke="#000" stroke-width="6"/>`; if(lit) s+=`<ellipse cx="${x+dx+45}" cy="1205" rx="110" ry="110" fill="url(#glowW)" opacity=".5"/>`}});
+  return s}
+
+// ---------- Untertitel/Grain ----------
+const gc=$('grain').getContext('2d'); const tiles=[];
+for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
+put('sTown','t',TOWN); put('yardBg','y',YARD); put('partyBg','p',PARTYBG); put('hospBg','h',HOSPBG); put('parBg','p',PARBG); put('liuBg','l',LIUBG);
+const talk=(s,on,f=14)=>on?(.35+.65*Math.abs(Math.sin(s*f))):1;
+
+function setTime(s){
+  const v=s-OFF;
+  let sc=1,tx=0,ty=0,scene='sHook',loc='',black=false;
+  const drift=[Math.sin(s*.9)*7, Math.cos(s*.7)*5, Math.sin(s*.5)*.5];
+  // ---------- Szenen ----------
+  if(v<4.06){ scene='sHook';                                                     // Hook: normaler Junge, Glitch zum Killer
+    const g=(v>=2.2&&v<2.9)?(Math.floor(s*15)%3===0):v>=2.9;
+    put('hookFace',g?'k':'n',()=>g?at(jeffHead({pr:8}),540,2680,2.55):at(JN({mouth:'smile',eye:{pr:16}}),540,2710,2.6));
+    setO('hookGlow',g?.55+.15*Math.sin(s*6):.12);
+    [sc,tx,ty]=focus(1.0+ease(ramp(v,0,4))*.12,540,1150);
+  }
+  else if(v<10.12){ scene='sTown'; loc='NEUE STADT';                                // Umzug: Jeff (13) und Liu
+    put('sTown','t'+(v>=4.06?1:0)+(v>=7.62?1:0),()=>TOWN()+at(JN({mouth:'smile'}),420,1620,.42)+(v>=7.62?at(LIU({mouth:'smile'}),250,1620,.5):'')+
+      (v>=4.06?tagSVG(420,1230,'JEFF · 13'):'')+(v>=7.62?tagSVG(240,1160,'LIU'):''));
+    if(v<5.49) [sc,tx,ty]=focus(1.6+ease(ramp(v,4.06,5.4))*.15,420,1420,540,1150);
+    else if(v<7.62) { const k=ease(ramp(v,5.49,7.5)); [sc,tx,ty]=focus(1.0,540-k*850,1250,540,1100); }   // Schwenk zur Schule
+    else [sc,tx,ty]=focus(1.4,330,1400,540,1150);
+  }
+  else if(v<19.48){ scene='sYard'; loc='SCHULE';                                   // drei Jungs, Geld, Schlag
+    const inK=ease(ramp(v,10.12,11.0)), money=v>=14.54, no=v>=15.82&&v<17.16, wind=v>=17.16&&v<18.47, hit=v>=18.47;
+    const shk=no?Math.sin(s*30)*10:0, fall=hit?ease(ramp(v,18.47,18.8)):0;
+    const key=[inK.toFixed(2),money,no?Math.round(shk):'x',wind,fall.toFixed(2),v>=12.53,v>=13.1,v>=13.6].join();
+    put('yardPeople',key,()=>{let r='';
+      const jArm=wind?'M150 -400 Q260 -420 240 -560':(hit?'M150 -400 Q330 -420 420 -480':null), jHand=wind?[240,-560]:(hit?[420,-480]:null);
+      r+=at(JN(Object.assign({mouth:no||wind||hit?'frown':'flat',brow:no||wind||hit?'angry':null},jArm?{armR:jArm,handR:jHand}:{})),230+shk,1700,.5);
+      const rx=700+400*(1-inK);
+      r+=at(TROY({}),rx+260,1660,.46)+at(KEITH({}),rx+130,1690,.48);
+      r+=`<g transform="rotate(${fall*-28} ${rx} 1720)">`+at(RANDY(money&&!hit?{armL:'M-150 -400 Q-240 -330 -280 -330',handL:[-290,-330],mouth:'smile'}:{mouth:hit?'o':'smile'}),rx,1720,.56)+`</g>`;
+      if(money&&!hit) r+=`<g transform="translate(${rx-170} 1470)"><circle r="40" fill="#f2c230" stroke="#000" stroke-width="7"/><text y="16" text-anchor="middle" font-size="46" fill="#7a5a10">€</text></g>`;
+      if(v>=12.53&&!money) r+=tagSVG(rx,1230,'RANDY'); if(v>=13.1&&!money) r+=tagSVG(rx+150,1320,'KEITH'); if(v>=13.6&&!money) r+=tagSVG(rx+290,1260,'TROY');
+      if(hit&&v<19.2) r+=`<g transform="translate(${rx-40} 1360) scale(${pop(v,18.47)})"><path d="M0 -120 L30 -40 L120 -60 L60 10 L110 90 L20 50 L-10 130 L-40 50 L-130 80 L-70 0 L-120 -70 L-30 -40Z" fill="#ffd23a" stroke="#000" stroke-width="8"/></g>`;
+      return r});
+    if(v<12.53) [sc,tx,ty]=focus(1.0+ease(ramp(v,10.12,12.4))*.1,560,1400,540,1150);
+    else if(v<14.54) [sc,tx,ty]=focus(1.5,820,1400,540,1150);
+    else if(v<17.16) [sc,tx,ty]=focus(1.3,480,1420,540,1150);
+    else [sc,tx,ty]=focus(1.4+ease(ramp(v,17.16,18.4))*.2,440,1400,540,1150);
+  }
+  else if(v<21.25){ scene='sCops'; loc='SCHULE';                                    // Liu nimmt die Schuld
+    const b=Math.floor(s*6)%2;
+    put('sCops','c'+b,()=>YARD()+`<rect x="-600" y="-600" width="2280" height="3120" fill="${b?'#2040ff':'#ff2020'}" opacity=".22"/>`+
+      at(LIU({armL:'M-150 -400 Q-200 -520 -170 -640',handL:[-170,-640],armR:'M150 -400 Q200 -520 170 -640',handR:[170,-640],mouth:'frown',brow:'worried'}),560,1720,.6)+
+      at(JN({mouth:'frown',brow:'worried'}),200,1700,.42)+tagSVG(560,1180,'LIU'));
+    [sc,tx,ty]=focus(1.25+ease(ramp(v,19.48,21.2))*.15,480,1450,540,1150);
+  }
+  else if(v<29.23){ scene='sParty'; loc='PARTY · 21:40';                            // Party, Randy im Garten
+    const rIn=ease(ramp(v,24.35,25.2)), rTalk=v>=26.19&&v<29.09;
+    const mo=talk(s,rTalk);
+    put('partyPeople',[rIn.toFixed(2),rTalk?mo.toFixed(1):'x',v>=24.35].join(),()=>{let r='';
+      r+=at(person({hair:'bob',hairCol:'#f2c94c',top:'#ee8fb0',topDark:'#d6708f',mouth:'smile'}),180,1640,.42)+at(BEN({mouth:'smile'}),880,1660,.42);
+      r+=at(JN({mouth:v>=24.35?'o':'smile',brow:v>=24.35?'worried':null}),430,1680,.46);
+      r+=`<path d="M380 1340 L430 1250 L480 1340Z" fill="#e0303a" stroke="#000" stroke-width="5" transform="translate(0 0)"/>`;   // Partyhut
+      if(v>=24.35) r+=at(RANDY({mouth:rTalk?'talk':'smile',open:mo,armR:'M150 -400 Q200 -300 190 -230',handR:[190,-230]}),1250-360*rIn,1700,.6)+(v<26.19?tagSVG(1250-360*rIn,1230,'RANDY'):'');
+      return r});
+    if(v<24.35) [sc,tx,ty]=focus(1.0+ease(ramp(v,21.25,24.3))*.12,540,1300,540,1100);
+    else if(v<26.19) [sc,tx,ty]=focus(1.25,760,1400,540,1150);
+    else [sc,tx,ty]=focus(2.4+ease(ramp(v,26.19,29.1))*.35,890,1300,540,1150);        // Randy spricht
+  }
+  else if(v<35.6){ scene='sClose'; loc=v<33.74?'PARTY · 21:40':'';                  // Bleiche, Feuerzeug, schwarz
+    const fl=v>=31.9, fk=Math.sin(s*40)*.08+Math.sin(s*23)*.06;
+    put('sClose',[v<31.83?'b':'l',fl,(fk*20|0)].join(),()=>{let r=`<rect x="-600" y="-600" width="2280" height="3120" fill="#070708"/>`;
+      if(v<31.83){ r+=`<ellipse cx="540" cy="1100" rx="700" ry="700" fill="url(#glowB)" opacity=".15"/><g transform="translate(540 1150) rotate(-8)"><path d="M-130 -300 Q-140 -380 -60 -400 L-50 -470 L50 -470 L60 -400 Q140 -380 130 -300 L130 330 Q130 380 80 380 L-80 380 Q-130 380 -130 330Z" fill="#f4f6f8" stroke="#000" stroke-width="10"/><rect x="-60" y="-520" width="120" height="60" rx="10" fill="#2c6fb5" stroke="#000" stroke-width="8"/>
+          <rect x="-110" y="-160" width="220" height="300" rx="16" fill="#2c6fb5" stroke="#000" stroke-width="6"/><text x="0" y="-80" text-anchor="middle" font-size="46" fill="#fff">BLEICHE</text><path d="M-50 60 L0 -20 L50 60Z M0 40 V10" fill="#f2c230" stroke="#000" stroke-width="6"/><text x="0" y="110" text-anchor="middle" font-size="26" fill="#fff">GEFAHR</text></g>`
+          + `<path d="M1200 1700 Q900 1500 760 1260" stroke="#000" stroke-width="170" fill="none" stroke-linecap="round"/><path d="M1200 1700 Q900 1500 760 1260" stroke="#1e1e22" stroke-width="150" fill="none" stroke-linecap="round"/><ellipse cx="700" cy="1230" rx="110" ry="90" fill="#f3c9a6" stroke="#000" stroke-width="9"/>`;
+      } else { r+=`<g transform="translate(540 1250)"><rect x="-90" y="-160" width="180" height="320" rx="30" fill="#c0392b" stroke="#000" stroke-width="10"/><rect x="-70" y="-230" width="140" height="80" rx="10" fill="#bbb" stroke="#000" stroke-width="8"/><circle cx="40" cy="-190" r="34" fill="#888" stroke="#000" stroke-width="7"/>`;
+        if(fl) r+=`<ellipse cx="-10" cy="-380" rx="${260+fk*400}" ry="${320+fk*400}" fill="url(#glowO)"/><path d="M-10 -240 Q-80 -330 -20 -440 Q0 -500 10 -560 Q40 -470 70 -420 Q100 -330 -10 -240Z" fill="#ffb02a" stroke="#000" stroke-width="7" transform="scale(${1+fk} 1)"/><path d="M-10 -260 Q-40 -320 -10 -390 Q20 -320 -10 -260Z" fill="#fff4b0"/>`;
+        r+=`</g><path d="M1200 1800 Q980 1600 760 1440" stroke="#000" stroke-width="170" fill="none" stroke-linecap="round"/><path d="M1200 1800 Q980 1600 760 1440" stroke="#1e1e22" stroke-width="150" fill="none" stroke-linecap="round"/><ellipse cx="690" cy="1400" rx="120" ry="95" fill="#f3c9a6" stroke="#000" stroke-width="9"/>`; }
+      return r});
+    if(v<31.83) [sc,tx,ty]=focus(1.0+ease(ramp(v,29.23,31.7))*.15,540,1100,540,1050);
+    else [sc,tx,ty]=focus(1.0+ease(ramp(v,31.83,34.0))*.9,530,950,540,960);
+    black=v>=34.05;                                                                   // „Dann wird alles schwarz.“
+  }
+  else if(v<50.9){ scene='sHosp'; loc='KRANKENHAUS';                                // Verband, Mutter schreit, weiße Haut
+    const u=v<39.05?0:ease(ramp(v,39.05,40.1)), white=v>=40.0, laugh=v>=47.06, creep=v>=48.24, momScr=v>=40.2&&v<41.16;
+    const mo=talk(s,v>=47.06&&v<47.7,16);
+    put('hospPeople',[u.toFixed(2),laugh?mo.toFixed(1):'x',creep,momScr,v>=43.46?(Math.floor(s*8)):'x'].join(),()=>{let r='';
+      const face=white?(creep?{mouth:'creepy',mw:90,eye:{pr:9,r:50}}:(laugh?{mouth:'talk',open:mo,eye:{pr:12}}:{mouth:'flat',eye:{pr:13,r:48}})):{mouth:'flat',eye:{pr:0}};
+      r+=at((white?JW:JN)(Object.assign({hood:false,top:'#a9c7d9',topDark:'#86a6b8'},face))+(white?'':bandage(u))+(v>=43.46&&white?smoke(s):''),540,1560,.62);
+      r+=`<rect x="140" y="1290" width="800" height="330" rx="20" fill="#f7f7f7" stroke="#000" stroke-width="8"/>`;   // Decke
+      if(v>=40.2&&v<41.16) r+=at(MOM({mouth:'scream',brow:'worried',armL:'M-150 -400 Q-200 -500 -110 -560',handL:[-110,-560],armR:'M150 -400 Q200 -500 110 -560',handR:[110,-560]}),940,1720,.56);
+      return r});
+    const ph=s*2.2%1; $('monLine').setAttribute('d',`M20 95 H${60+ph*100} l10 -50 l12 90 l10 -40 H280`);
+    if(v<39.05) [sc,tx,ty]=focus(1.0+ease(ramp(v,35.6,39))*.15,540,1150,540,1100);
+    else if(v<40.2) [sc,tx,ty]=focus(1.9,540,1190,540,1150);
+    else if(v<41.16) [sc,tx,ty]=focus(1.6,900,1340,540,1150);                       // Mutter schreit
+    else if(v<43.46) [sc,tx,ty]=focus(2.3+ease(ramp(v,41.16,43.3))*.2,540,1190,540,1150);   // kreideweiß
+    else if(v<45.6) [sc,tx,ty]=focus(2.6,540,1100,540,1100);                         // Haare verkohlt
+    else if(v<48.24) [sc,tx,ty]=focus(2.2,540,1200,540,1150);
+    else [sc,tx,ty]=focus(2.4+ease(ramp(v,48.24,50.8))*.6,540,1230,540,1150);       // „wunderschön“
+  }
+  else if(v<53.23){ scene='sHall'; loc='NACHT · 3:12';                              // Mutter hört etwas im Bad
+    const g=ease(ramp(v,50.9,52.5));
+    put('sHall','h'+(g*10|0),()=>HALL({gap:g})+at(MOM({mouth:'o',brow:'worried',eye:{pr:9}}),190,1820,.75));
+    [sc,tx,ty]=focus(1.0+ease(ramp(v,50.9,53.1))*.2,460,1150,540,1050);
+  }
+  else if(v<59.73){ scene='sGrin'; loc='MORGEN';                                    // Grinsen breiter, Augen gehen nie zu
+    put('grinFace','g',()=>at(jeffHead({pr:7}),540,2680,2.55)); setO('grinGlow',.3+.15*Math.sin(s*3));
+    if(v<55.64) [sc,tx,ty]=focus(1.6+ease(ramp(v,53.23,55.5))*.2,540,1520,540,1150);
+    else if(v<56.89) [sc,tx,ty]=focus(2.1+ease(ramp(v,55.64,56.8))*.3,540,1540,540,1150);
+    else [sc,tx,ty]=focus(2.0+ease(ramp(v,56.89,59.6))*.5,540,1120,540,1000);
+  }
+  else if(v<64.45){ scene='sParents'; loc='NACHT';                                  // „Das ist nicht mehr unser Jeff.“ – Jeff in der Tür
+    const mT=v>=59.73&&v<61.29, mo=talk(s,mT), door=ease(ramp(v,61.8,62.5));
+    put('parPeople',[mT?mo.toFixed(1):'x',v>=61.8].join(),()=>at(MOM({mouth:mT?'talk':(v>=61.8?'scream':'frown'),open:mo,brow:'worried',eye:{pr:10}}),250,1450,.5)+at(DAD({mouth:v>=61.8?'o':'frown',brow:'worried',eye:{pr:10}}),470,1450,.5)+`<rect x="40" y="1250" width="640" height="200" rx="18" fill="#4a3a5a" stroke="#000" stroke-width="8"/>`);
+    put('parDoor','d'+(door*10|0),()=>`<path d="M740 300 L1040 300 L${1040} 1400 L740 1400Z" fill="url(#doorLight)" opacity="${door}"/>`+(door>0?at(JEFF({knife:true}),890,1400,.95):'')+`<path d="M1040 300 L${1040-300*(1-door)} ${300+30*door} L${1040-300*(1-door)} ${1400-30*door} L1040 1400Z" fill="#2a2228" stroke="#000" stroke-width="8"/>`);
+    if(v<61.8) [sc,tx,ty]=focus(1.7+ease(ramp(v,59.73,61.6))*.15,360,1200,540,1150);
+    else if(v<62.77) [sc,tx,ty]=focus(1.0,600,1000,540,1000);
+    else [sc,tx,ty]=focus(1.3+ease(ramp(v,62.77,64.3))*.4,890,900,540,1000);
+  }
+  else if(v<DEATH){ scene='sLiu'; loc='NACHT';                                      // Lius Zimmer, weißes Gesicht über ihm
+    const awake=v>=66.43, face=ease(ramp(v,67.78,68.6)), dOpen=ease(ramp(v,64.45,65.6));
+    put('liuPeople',[awake,dOpen.toFixed(1)].join(),()=>`<path d="M-600 300 L${-600+500*dOpen} 300 L${200*dOpen+100} 1500 L-600 1500Z" fill="url(#doorLight)" opacity="${.6*dOpen}"/>`+
+      `<ellipse cx="260" cy="1300" rx="80" ry="40" fill="#fff" stroke="#000" stroke-width="6"/>`+at(LIU({eye:awake?{pr:8,r:50}:{pr:0},brow:awake?'worried':null,mouth:awake?'o':'flat',blush:false}),660,1310,.5,' rotate(-90)')+
+      `<rect x="450" y="1250" width="440" height="130" rx="40" fill="#6f7f34" stroke="#000" stroke-width="7"/>`+(v<66.43?'':tagSVG(400,1130,'LIU')));
+    put('liuFace',face>0?'f'+(face*10|0):'x',()=>face>0?`<g opacity="${face}">`+at(jeffHead({pr:7}),300,1900+320*face,2.2)+`</g>`:'');
+    if(v<66.43) [sc,tx,ty]=focus(1.0+ease(ramp(v,64.45,66.3))*.1,540,1100,540,1050);
+    else if(v<67.78) [sc,tx,ty]=focus(1.8,330,1290,540,1150);
+    else if(v<70.51) [sc,tx,ty]=focus(1.2+ease(ramp(v,67.78,70.4))*.3,300,1000,540,960);
+    else [sc,tx,ty]=focus(1.8+ease(ramp(v,70.51,73.6))*.6,300,920,540,960);         // „Psst. Geh … schlafen.“
+  }
+  else if(v<75.52){ scene='sLiu'; black=true; }                                     // Tod: Schwarzbild + Stille
+  else if(v<80.06){ scene='sNight';                                                 // Seitdem … jede Nacht … bei jemand anderem
+    const k=ramp(v,75.52,79.9);
+    put('nightBg','n'+Math.floor(k*30),()=>NIGHTSTREET(k*5));
+    put('nightJeff','j'+Math.floor(k*60),()=>at(JEFF({knife:true}),-200+1400*k,1640,.38));
+    [sc,tx,ty]=focus(1.0+ease(k)*.1,540+k*120,1250,540,1100);
+  }
+  else { scene='sCta';                                                              // Welches Monster als Nächstes?
+    const L=[PENNY,JASON,FREDDY,CHUCKY,GHOST,JEFF], q=v>=80.5;
+    put('ctaLine','c'+q,()=>L.map((f,i)=>{const x=110+i*172;return at(f({knife:true}),x,1560,.28)+(q&&i<5?`<g transform="translate(${x} 1640)"><circle r="40" fill="#000" stroke="#ff2626" stroke-width="5"/><text y="18" text-anchor="middle" font-size="52" fill="#fff">?</text></g>`:'')}).join(''));
+    put('ctaBub','b'+(v>=82.81),()=>v>=82.81?`<g transform="translate(540 1760) scale(${pop(v,82.81)})"><rect x="-330" y="-70" width="660" height="140" rx="40" fill="#fff" stroke="#000" stroke-width="8"/><text x="0" y="22" text-anchor="middle" font-size="58" fill="#111">💬 Kommentare</text></g>`:'');
+    [sc,tx,ty]=focus(1.0+ease(ramp(v,80.06,VEND))*.06,540,1300,540,1150);
+  }
+  show(scene);
+  // ---------- Ort ----------
+  $('loc').style.display=(loc&&!black&&v<VEND)?'':'none'; $('locT').textContent=loc;
+  // ---------- Kamera ----------
+  const [sx,sy,sr]=shake(v);
+  $('cam').setAttribute('transform',`translate(${tx+drift[0]+sx} ${ty+drift[1]+sy}) rotate(${drift[2]+sr} 540 960) scale(${sc})`);
+  // ---------- Overlays ----------
+  $('flash').style.opacity=v>=33.74&&v<34.05?.9:flashAmt(v);
+  let red=0; for(const [h,k] of HITS){ if(h===DEATH) continue; if(v>=h&&v<h+1.4) red=Math.max(red,.5*k*(1-ramp(v,h,h+1.4))); }
+  $('red').style.opacity=red;
+  $('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 100%)`;
+  $('dim').style.opacity = black?1:(v>=VEND ? .85*ease(ramp(v,VEND,VEND+.3)) : (v>=75.52&&v<75.9?1-ramp(v,75.52,75.9):(v>=34.78&&v<35.6?1:0)));
+  if(v>=35.6&&v<36.0) $('dim').style.opacity=1-ramp(v,35.6,36.0);
+  gc.putImageData(tiles[Math.floor(s*30)%tiles.length],0,0);
+  // Untertitel
+  let cur=null; for(let i=0;i<CH.length;i++){const c=CH[i], n=CH[i+1]; const end=n?Math.min(n.s-.02,c.e+1.0):Math.min(c.e+.4,VEND); if(v>=c.s-.04&&v<end){cur=c;break}}
+  const sub=$('sub');
+  if(cur&&!black&&v<VEND){ const ws=cur.w.map(w=>cur.who?w.replace(/[„“]/g,''):w);
+    sub.className='txt'+(cur.g?' g':'')+(cur.who&&!cur.g?' kid':'');
+    sub.innerHTML=(cur.who?`<span class="lab"><i></i>${cur.who}</span><br>`:'')+ws.map((w,i)=>(!cur.g&&cur.w[i]===cur.a)?`<span class="a">${w.replace(/[„“]/g,'')}</span>`:w).join(' ');
+    sub.style.transform=`scale(${pop(v,cur.s-.04)})`; sub.style.opacity=1; }
+  else sub.style.opacity=0;
+  const e=$('end'); e.style.opacity=v>=VEND?1:0; e.style.transform=`scale(${pop(v,VEND)})`;
+}
+window.setTime=setTime;
+</script>
+</body></html>
