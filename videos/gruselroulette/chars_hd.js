@@ -123,18 +123,16 @@ function PENNYHD(){let s=HD2_DEFS;const W='#e9e7e3', rnd=_R(5);
   // Haare: orange Büschel mit Strähnen
   const tuft=sx=>{let p='';for(let k=0;k<7;k++){const a=-1.1+k*.32, L=95+rnd()*35;p+=`<path d="M${sx*150} -620 q${sx*Math.cos(a)*L*.6} ${Math.sin(a)*L*.4} ${sx*Math.cos(a)*L} ${Math.sin(a)*L}" stroke="#c4421c" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M${sx*150} -620 q${sx*Math.cos(a)*L*.6} ${Math.sin(a)*L*.4} ${sx*Math.cos(a)*L} ${Math.sin(a)*L}" stroke="#ef7a3a" stroke-width="10" stroke-linecap="round" fill="none"/>`}return p};
   s+=tuft(-1)+tuft(1);
-  // Kopf: hohe Stirn, weiße Schminke, Textur
-  s+=`<path d="M-150 -580 Q-162 -830 0 -838 Q162 -830 150 -580 Q140 -450 0 -444 Q-140 -450 -150 -580Z" fill="#f7f6f1" stroke="#000" stroke-width="6"/>`;
-  s+=`<clipPath id="pwF"><path d="M-150 -580 Q-162 -830 0 -838 Q162 -830 150 -580 Q140 -450 0 -444 Q-140 -450 -150 -580Z"/></clipPath><g clip-path="url(#pwF)"><rect x="-160" y="-840" width="320" height="400" filter="url(#hdGrain)" opacity=".45"/><ellipse cx="0" cy="-800" rx="120" ry="60" fill="#fff" opacity=".5"/><ellipse cx="60" cy="-520" rx="150" ry="120" fill="url(#shadeB)" opacity=".6"/><path d="M-60 -760 q60 -30 120 0" stroke="#d9d6ce" stroke-width="5" fill="none"/></g>`;
-  // rote Linien von den Augen über die Wangen zum Mund
-  s+=`<path d="M-70 -720 Q-80 -640 -66 -560 Q-58 -520 -78 -500 M70 -720 Q80 -640 66 -560 Q58 -520 78 -500" stroke="#c8121d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-70 -720 Q-80 -640 -66 -560 M70 -720 Q80 -640 66 -560" stroke="#ff5a5a" stroke-width="3" fill="none" opacity=".6"/>`;
-  s+=`<path d="M-104 -660 Q-60 -690 -20 -655 M104 -660 Q60 -690 20 -655" stroke="#7a1d18" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  s+=eyeHD(-56,-612,36,{white:'#f2d24a',iris:'#e2701c',ir:15,pr:6,veins:true})+eyeHD(56,-612,36,{white:'#f2d24a',iris:'#e2701c',ir:15,pr:6,veins:true});
-  s+=`<ellipse cx="0" cy="-555" rx="28" ry="24" fill="#c8121d" stroke="#000" stroke-width="5"/><ellipse cx="0" cy="-555" rx="28" ry="24" fill="url(#gloss)"/>`;
-  // Grinsen mit Hasenzähnen
-  s+=`<path d="M-92 -500 Q0 -430 92 -500 Q60 -462 0 -455 Q-60 -462 -92 -500Z" fill="#3a0808" stroke="#7a1010" stroke-width="5"/><path d="M-96 -500 Q0 -418 96 -500" stroke="#c8121d" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-  s+=`<path d="M-20 -482 h18 v26 q-9 5 -18 0Z M2 -482 h18 v26 q-9 5 -18 0Z" fill="#f3ecd2" stroke="#3a2a14" stroke-width="3"/>`;
-  s+=`<path d="M-92 -500 L-102 -515 M92 -500 L102 -515" stroke="#c8121d" stroke-width="6" stroke-linecap="round"/>`;
+  // Kopf: riesige Stirn, eingefallene Wangen, Grusel-Augen, Haifischgrinsen
+  const PW='M-150 -590 Q-166 -850 0 -858 Q166 -850 150 -590 Q146 -500 96 -462 Q50 -428 0 -426 Q-50 -428 -96 -462 Q-146 -500 -150 -590Z';
+  s+=UNDER+gauntFace('#f4f2ec',{id:'pw',path:PW,grain:.5});
+  s+=`<path d="M-70 -735 Q-30 -760 0 -745 Q30 -760 70 -735" stroke="#c9c6bc" stroke-width="5" fill="none"/><path d="M-40 -800 q40 -16 80 0" stroke="#d6d3ca" stroke-width="4" fill="none"/>`;
+  s+=sunkenEye(-58,-622,{r:40,ir:16,iris:'#e2701c',white:'#efcf47',dx:-6,dy:2,seed:2})+sunkenEye(58,-622,{r:40,ir:16,iris:'#e2701c',white:'#efcf47',dx:9,dy:-4,seed:5});
+  s+=`<path d="M-108 -690 Q-66 -706 -24 -660 M108 -690 Q66 -706 24 -660" stroke="#5a1410" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M-62 -680 Q-84 -600 -88 -520 Q-92 -480 -106 -462 M62 -680 Q84 -600 88 -520 Q92 -480 106 -462" stroke="#b0101a" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="0" cy="-560" rx="24" ry="20" fill="#b0101a" stroke="#000" stroke-width="4"/><ellipse cx="0" cy="-560" rx="24" ry="20" fill="url(#gloss)"/>`;
+  s+=sharpGrin({w:118,y:-482,h:48,n:8,lip:'#b0101a',seed:11});
+  s+=`<path d="M-122 -515 Q0 -428 122 -515" stroke="#b0101a" stroke-width="7" fill="none" opacity=".8"/>`;
   return `<g>${s}</g>`}
 
 // ---------- JASON ----------
@@ -155,7 +153,7 @@ function JASONHD(){let s=HD2_DEFS;const J='#4f5a43';
   s+=`<path d="${MK}" fill="#ece5d2" stroke="#000" stroke-width="6"/><clipPath id="jsM"><path d="${MK}"/></clipPath><g clip-path="url(#jsM)"><rect x="-140" y="-800" width="280" height="350" filter="url(#hdGrain)" opacity=".5"/><ellipse cx="-30" cy="-740" rx="80" ry="40" fill="#fff" opacity=".55"/><ellipse cx="70" cy="-520" rx="140" ry="120" fill="url(#shadeB)" opacity=".7"/>
     <path d="M-90 -560 l40 20 l-10 30 M60 -770 l-10 40 l20 20 l-6 30 M-40 -500 l20 -10" stroke="#8a7d62" stroke-width="3" fill="none"/></g>`;
   s+=`<path d="M-22 -785 L0 -742 L22 -785Z M-98 -705 L-62 -684 L-98 -662Z M98 -705 L62 -684 L98 -662Z M-86 -548 L-50 -536 L-78 -508Z M86 -548 L50 -536 L78 -508Z" fill="#b5121b" stroke="#5a0a0a" stroke-width="2"/>`;
-  for(const sx of [-1,1]) s+=`<path d="M${sx*25} -635 Q${sx*55} -652 ${sx*86} -630 Q${sx*80} -598 ${sx*55} -594 Q${sx*30} -598 ${sx*25} -635Z" fill="#0a0806" stroke="#4a3e2a" stroke-width="3"/><circle cx="${sx*58}" cy="-616" r="5" fill="#d9e2ea" opacity=".85"/>`;
+  for(const sx of [-1,1]) s+=`<path d="M${sx*25} -635 Q${sx*55} -652 ${sx*86} -630 Q${sx*80} -598 ${sx*55} -594 Q${sx*30} -598 ${sx*25} -635Z" fill="#0a0806" stroke="#4a3e2a" stroke-width="3"/><ellipse cx="${sx*56}" cy="-616" rx="20" ry="13" fill="#c9b9a8" opacity=".8"/><path d="M${sx*40} -618 l8 2 M${sx*72} -612 l-8 -2" stroke="#b3241f" stroke-width="2"/><circle cx="${sx*54}" cy="-616" r="8" fill="#3a4a3a"/><circle cx="${sx*54}" cy="-616" r="4" fill="#000"/><circle cx="${sx*51}" cy="-619" r="2" fill="#fff"/><path d="M${sx*25} -635 Q${sx*55} -652 ${sx*86} -630 L${sx*80} -612 Q${sx*55} -628 ${sx*30} -620Z" fill="#0a0806" opacity=".85"/>`;
   for(const [x,y] of [[-26,-560],[0,-562],[26,-560],[-13,-528],[13,-528],[0,-496],[-40,-690],[40,-690],[0,-710],[-60,-575],[60,-575]]) s+=`<circle cx="${x}" cy="${y}" r="7" fill="#100c08"/><path d="M${x-5} ${y-5} a7 7 0 0 1 10 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`;
   s+=`<path d="M-128 -640 h-20 M128 -640 h20 M-120 -540 h-24 M120 -540 h24" stroke="#222" stroke-width="8"/>`;
   return `<g>${s}</g>`}
@@ -171,15 +169,13 @@ function FREDDYHD(){let s=HD2_DEFS;const sk='#b5604c';
   s+=hand5(-190,-205,sk);
   // Klingenhandschuh
   s+=`<g transform="translate(245 -255)">${[-36,-12,12,36].map(a=>`<g transform="rotate(${a})"><path d="M-6 -20 L6 -20 L4 -165 Q0 -178 -4 -165Z" fill="url(#mtl)" stroke="#000" stroke-width="4"/><rect x="-9" y="-40" width="18" height="24" rx="4" fill="#b08a3a" stroke="#000" stroke-width="3"/></g>`).join('')}<ellipse rx="42" ry="40" fill="#5a3d26" stroke="#000" stroke-width="6"/><path d="M-30 -10 q30 -20 60 0" stroke="#7a5638" stroke-width="5" fill="none"/><ellipse cx="-12" cy="-14" rx="14" ry="8" fill="#fff" opacity=".2"/></g>`;
-  // verbrannter Kopf mit Fleckentextur
-  s+=`<circle cx="0" cy="-600" r="148" fill="${sk}" stroke="#000" stroke-width="6"/><clipPath id="frH"><circle cx="0" cy="-600" r="148"/></clipPath><g clip-path="url(#frH)"><rect x="-150" y="-750" width="300" height="300" filter="url(#hdBlotch)" opacity=".85"/><rect x="-150" y="-750" width="300" height="300" filter="url(#hdGrain)" opacity=".7"/><circle cx="60" cy="-540" r="160" fill="url(#shadeB)"/>
-    <path d="M-120 -560 q20 -10 30 6 M-30 -520 q14 -6 22 6 M80 -680 q16 -8 26 6 M100 -560 q12 -6 18 8 M-90 -650 q10 -10 20 0 M20 -690 q10 -8 20 2" stroke="#5a1c16" stroke-width="5" fill="none"/>
-    <path d="M-110 -600 q10 -12 22 -2 M40 -620 q12 -14 26 0" stroke="#e08a72" stroke-width="4" fill="none" opacity=".8"/></g>`;
-  s+=`<path d="M-100 -630 Q-56 -660 -20 -630 M100 -630 Q56 -660 20 -630" stroke="#3a120e" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-  s+=eyeHD(-56,-600,30,{white:'#eadfb8',iris:'#5a7a3a',ir:12,pr:5,veins:true,sq:.8})+eyeHD(56,-600,30,{white:'#eadfb8',iris:'#5a7a3a',ir:12,pr:5,veins:true,sq:.8});
-  s+=`<path d="M-10 -580 L-20 -536 L6 -530" stroke="#5a1c16" stroke-width="5" fill="none"/>`;
-  s+=`<path d="M-70 -505 Q0 -470 74 -514 Q40 -480 0 -478 Q-40 -480 -70 -505Z" fill="#2a0808" stroke="#000" stroke-width="5"/>`;
-  for(const [x,h] of [[-46,12],[-24,16],[-2,13],[20,17],[42,11]]) s+=`<path d="M${x} -${500-(Math.abs(x)*.25)|0} l6 ${h} l7 -${h-2}" fill="#e3d6a0" stroke="#3a2a14" stroke-width="2"/>`;
+  // verbrannter, eingefallener Kopf
+  s+=UNDER+gauntFace('#b1604b',{id:'fr',blotch:true,grain:.75});
+  s+=`<path d="M-120 -580 q20 -10 30 6 M-30 -500 q14 -6 22 6 M80 -680 q16 -8 26 6 M110 -560 q12 -6 18 8 M-90 -660 q10 -10 20 0 M20 -720 q10 -8 20 2 M-60 -760 q16 6 30 -4" stroke="#4a1410" stroke-width="5" fill="none"/>`;
+  s+=`<path d="M-110 -610 q10 -12 22 -2 M40 -560 q12 -14 26 0 M-20 -700 q10 -10 22 0" stroke="#e48c72" stroke-width="4" fill="none" opacity=".8"/>`;
+  s+=sunkenEye(-58,-610,{r:36,ir:13,iris:'#5a7a3a',white:'#e6d9ae',seed:3})+sunkenEye(58,-610,{r:36,ir:13,iris:'#5a7a3a',white:'#e6d9ae',seed:7});
+  s+=`<path d="M-6 -575 L-18 -530 L8 -524" stroke="#3a0f0c" stroke-width="5" fill="none"/>`;
+  s+=sharpGrin({w:92,y:-478,h:40,n:6,lip:'#3a0f0c',seed:17});
   // Hut
   s+=`<ellipse cx="0" cy="-705" rx="250" ry="48" fill="#4e331e" stroke="#000" stroke-width="6"/><ellipse cx="0" cy="-712" rx="230" ry="30" fill="#5b3a22"/>`;
   s+=`<path d="M-135 -712 Q-150 -880 -40 -872 Q0 -850 40 -872 Q150 -880 135 -712Z" fill="#6b4529" stroke="#000" stroke-width="6"/><path d="M-135 -712 Q-150 -880 -40 -872 Q0 -850 40 -872 Q150 -880 135 -712Z" fill="url(#sideShade)"/><path d="M-40 -872 Q0 -820 40 -872" stroke="#3a2414" stroke-width="5" fill="none"/>`;
@@ -200,20 +196,18 @@ function CHUCKYHD(o={}){let s=HD2_DEFS;const sk='#f4d3b8', rnd=_R(21);
   s+=hand5(-190,-205,sk,30);
   if(o.knife) s+=`<path d="M226 -665 L256 -665 L252 -860 Q240 -885 228 -850Z" fill="url(#mtl)" stroke="#000" stroke-width="5"/><rect x="228" y="-665" width="26" height="70" rx="6" fill="#222" stroke="#000" stroke-width="4"/>`+hand5(240,-600,sk,30);
   else s+=hand5(190,-205,sk,30);
-  // Puppenkopf: glänzende Plastikhaut
-  s+=`<circle cx="0" cy="-600" r="148" fill="${sk}" stroke="#000" stroke-width="6"/>${headGrain(0,-600,148,.25)}<ellipse cx="-50" cy="-680" rx="70" ry="40" fill="#fff" opacity=".35"/><ellipse cx="-90" cy="-540" rx="26" ry="16" fill="#ef9a86" opacity=".55"/><ellipse cx="90" cy="-540" rx="26" ry="16" fill="#ef9a86" opacity=".55"/>`;
-  for(let k=0;k<14;k++){const sx=k%2?1:-1; s+=`<circle cx="${(sx*(50+rnd()*50)).toFixed(0)}" cy="${(-575+rnd()*40).toFixed(0)}" r="${(2.5+rnd()*2).toFixed(1)}" fill="#c8805a" opacity=".85"/>`}
-  // genähte Narben
-  s+=`<path d="M-110 -680 Q-80 -600 -40 -520" stroke="#7a2a24" stroke-width="5" fill="none"/>`+[0,1,2,3,4].map(k=>{const t=k/4,x=-110+70*t,y=-680+160*t;return `<path d="M${x-12} ${y-6} l24 10" stroke="#3a1a14" stroke-width="4"/>`}).join('');
-  s+=`<path d="M60 -720 l60 40" stroke="#7a2a24" stroke-width="5"/>`+[0,1,2].map(k=>`<path d="M${70+k*20} ${-720+k*14} l-8 12" stroke="#3a1a14" stroke-width="4"/>`).join('');
+  // Puppenkopf: gesprungenes Plastik, tiefe Augen, böses Grinsen
+  s+=UNDER+gauntFace('#eecbb0',{id:'ch',grain:.45});
+  s+=`<ellipse cx="-50" cy="-700" rx="60" ry="30" fill="#fff" opacity=".25"/>`;
+  for(let k=0;k<14;k++){const sx=k%2?1:-1; s+=`<circle cx="${(sx*(50+rnd()*50)).toFixed(0)}" cy="${(-560+rnd()*40).toFixed(0)}" r="${(2.5+rnd()*2).toFixed(1)}" fill="#a86a48" opacity=".85"/>`}
+  s+=`<path d="M-118 -700 Q-80 -600 -40 -500" stroke="#5a1a14" stroke-width="6" fill="none"/>`+[0,1,2,3,4,5].map(k=>{const t=k/5,x=-118+78*t,y=-700+200*t;return `<path d="M${x-13} ${y-7} l26 12" stroke="#1a0a08" stroke-width="4"/>`}).join('');
+  s+=`<path d="M50 -730 l70 46 M30 -520 l60 -20" stroke="#5a1a14" stroke-width="5"/>`+[0,1,2].map(k=>`<path d="M${62+k*22} ${-728+k*15} l-9 13" stroke="#1a0a08" stroke-width="4"/>`).join('');
+  s+=sunkenEye(-56,-610,{r:38,ir:17,iris:'#2f62d0',seed:4})+sunkenEye(56,-610,{r:38,ir:17,iris:'#2f62d0',seed:8});
+  s+=`<path d="M-104 -660 L-20 -630 M104 -660 L20 -630" stroke="#6e1c0e" stroke-width="13" stroke-linecap="round"/>`;
+  s+=sharpGrin({w:84,y:-485,h:38,n:6,lip:'#3a0e0e',seed:23});
   // rote Haare mit Strähnen
-  s+=`<path d="M-165 -600 Q-215 -700 -150 -765 Q-160 -830 -80 -805 Q-60 -870 0 -828 Q60 -875 92 -805 Q172 -826 152 -752 Q218 -700 165 -600 Q142 -690 82 -702 Q30 -742 -20 -707 Q-90 -732 -165 -600Z" fill="#c4391e" stroke="#000" stroke-width="6"/>`;
-  for(let k=0;k<16;k++){const x=-140+k*18, y=-760+Math.abs(x)*.3; s+=`<path d="M${x} ${y} q${(rnd()-.5)*30} ${40+rnd()*30} ${(rnd()-.5)*20} ${60+rnd()*30}" stroke="${k%2?'#e2582e':'#8e2412'}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
-  s+=`<path d="M-100 -640 L-20 -618 M100 -640 L20 -618" stroke="#8e2412" stroke-width="12" stroke-linecap="round"/>`;
-  s+=eyeHD(-54,-596,36,{iris:'#2f62d0',ir:17,pr:7})+eyeHD(54,-596,36,{iris:'#2f62d0',ir:17,pr:7});
-  s+=`<path d="M-90 -625 Q-54 -640 -18 -622 M90 -625 Q54 -640 18 -622" stroke="#000" stroke-width="5" fill="none"/>`;
-  s+=`<path d="M-8 -560 Q0 -545 8 -560" stroke="#c88a6a" stroke-width="4" fill="none"/>`;
-  s+=`<path d="M-78 -520 Q-30 -500 10 -500 Q50 -505 84 -540 Q70 -480 10 -468 Q-50 -470 -78 -520Z" fill="#3a0e0e" stroke="#000" stroke-width="5"/>`+[-58,-40,-22,-4,14,32,50,66].map((x,i)=>`<path d="M${x} ${-508-(x>30?(x-30)*.6:0)} l8 0 l-4 14Z" fill="#f3eedc" stroke="#3a2a14" stroke-width="1.5"/>`).join('')+`<path d="M-82 -524 l-8 -6 M88 -544 l8 -8" stroke="#000" stroke-width="5" stroke-linecap="round"/>`;
+  s+=`<path d="M-160 -630 Q-215 -700 -150 -765 Q-160 -830 -80 -805 Q-60 -870 0 -828 Q60 -875 92 -805 Q172 -826 152 -752 Q218 -700 160 -630 Q142 -700 82 -712 Q30 -752 -20 -717 Q-90 -742 -160 -630Z" fill="#b2341b" stroke="#000" stroke-width="6"/>`;
+  for(let k=0;k<16;k++){const x=-140+k*18, y=-770+Math.abs(x)*.3; s+=`<path d="M${x} ${y} q${(rnd()-.5)*30} ${40+rnd()*30} ${(rnd()-.5)*20} ${60+rnd()*30}" stroke="${k%2?'#d9532b':'#7a1e10'}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
   return `<g>${s}</g>`}
 
 // ---------- GHOSTFACE ----------
@@ -224,6 +218,7 @@ function ghostMaskHD(x,y,sc,o={}){return `<g transform="translate(${x} ${y}) sca
   <path d="M-30 -150 Q0 -165 30 -150 M-70 -120 Q-90 -40 -96 40 M70 -120 Q90 -40 96 40" stroke="#c9c7bd" stroke-width="5" fill="none"/>
   <path d="M-78 -62 C-42 -98 -8 -62 -18 -12 C-28 32 -72 34 -84 2 C-94 -28 -88 -50 -78 -62Z" fill="url(#gfH)" stroke="#555" stroke-width="2"/>
   <path d="M78 -62 C42 -98 8 -62 18 -12 C28 32 72 34 84 2 C94 -28 88 -50 78 -62Z" fill="url(#gfH)" stroke="#555" stroke-width="2"/>
+  <ellipse cx="-50" cy="-28" rx="17" ry="12" fill="#bfb3a8" opacity=".55"/><circle cx="-48" cy="-28" r="6" fill="#000"/><ellipse cx="50" cy="-28" rx="17" ry="12" fill="#bfb3a8" opacity=".55"/><circle cx="52" cy="-28" r="6" fill="#000"/><path d="M-66 -30 l6 1 M66 -30 l-6 1" stroke="#b3241f" stroke-width="2"/>
   <path d="M-70 -64 C-46 -84 -22 -66 -24 -40" stroke="#fff" stroke-width="3" fill="none" opacity=".25"/><path d="M70 -64 C46 -84 22 -66 24 -40" stroke="#fff" stroke-width="3" fill="none" opacity=".25"/>
   <path d="M-8 40 Q0 52 8 40" stroke="#111" stroke-width="5" fill="none"/><path d="M-26 30 Q0 64 26 30" stroke="#9e9d97" stroke-width="3" fill="none"/>
   <path d="M0 72 C30 72 38 110 34 150 C30 190 14 200 0 200 C-14 200 -30 190 -34 150 C-38 110 -30 72 0 72Z" fill="url(#gfH)" stroke="#555" stroke-width="2"/>
@@ -245,3 +240,31 @@ function GHOSTHD(o={}){let s=HD2_DEFS;
 
 // HD-Versionen als Standard verwenden (chars.js zuerst laden, dann chars_hd.js)
 PENNY=PENNYHD; JASON=JASONHD; FREDDY=FREDDYHD; CHUCKY=CHUCKYHD; GHOST=GHOSTHD; ghostMask=ghostMaskHD; JEFF=JEFFHD; jeffHead=jeffHeadHD;
+
+// ---------- Grusel-Bausteine wie bei Jeff (eingefallen, tiefe Augenhöhlen, Äderchen, spitze Zähne) ----------
+const GAUNT='M-138 -640 Q-150 -780 0 -790 Q150 -780 138 -640 Q140 -520 96 -470 Q52 -428 0 -426 Q-52 -428 -96 -470 Q-140 -520 -138 -640Z';
+function gauntFace(fill,o={}){const id='gf'+(o.id||'x');
+  return `${HD_DEFS}<path d="${o.path||GAUNT}" fill="${fill}" stroke="#111" stroke-width="6"/><clipPath id="${id}"><path d="${o.path||GAUNT}"/></clipPath><g clip-path="url(#${id})">
+   ${o.blotch?'<rect x="-160" y="-850" width="320" height="430" filter="url(#hdBlotch)" opacity=".9"/>':''}<rect x="-160" y="-850" width="320" height="430" filter="url(#jfGrain)" opacity="${o.grain||.6}"/>
+   <ellipse cx="-104" cy="-520" rx="36" ry="64" fill="url(#jfShade)"/><ellipse cx="104" cy="-520" rx="36" ry="64" fill="url(#jfShade)"/><ellipse cx="0" cy="-440" rx="90" ry="30" fill="url(#jfShade)"/>
+   <rect x="-160" y="-850" width="320" height="430" fill="url(#underLight)"/></g>`}
+function sunkenEye(cx,cy,o={}){const rnd=_R((cx+500)*3+(o.seed||1)|0), r=o.r||44, ir=o.ir||17, dx=o.dx||0, dy=o.dy||0;
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="${r*1.6}" ry="${r*1.45}" fill="url(#jfSock)" filter="url(#jfBlur)"/><ellipse cx="${cx}" cy="${cy}" rx="${r*1.18}" ry="${r*1.1}" fill="#160505" filter="url(#jfBlur)"/>`;
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*(o.sq||.95)}" fill="${o.white?o.white:'url(#jfEye)'}" stroke="#2a0b0b" stroke-width="3"/>`;
+  if(o.white) s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*(o.sq||.95)}" fill="url(#jfEye)" opacity=".35"/>`;
+  for(let k=0;k<8;k++){const a=rnd()*6.28, x0=cx+Math.cos(a)*r*.97, y0=cy+Math.sin(a)*r*.9, x1=cx+Math.cos(a+.3)*(ir+6), y1=cy+Math.sin(a+.3)*(ir+6);
+    s+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} Q${((x0+x1)/2+(rnd()-.5)*10).toFixed(1)} ${((y0+y1)/2+(rnd()-.5)*10).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="#b3241f" stroke-width="${(1.2+rnd()*1.5).toFixed(1)}" fill="none" opacity=".9"/>`}
+  s+=`<circle cx="${cx+dx}" cy="${cy+dy}" r="${ir}" fill="${o.iris||'#6f8597'}"/><circle cx="${cx+dx}" cy="${cy+dy}" r="${ir}" fill="url(#shadeB)"/><circle cx="${cx+dx}" cy="${cy+dy}" r="${o.pr||5}" fill="#000"/>`;
+  s+=`<ellipse cx="${cx+dx-ir*.4}" cy="${cy+dy-ir*.45}" rx="${ir*.3}" ry="${ir*.22}" fill="#fff" opacity=".9"/>`;
+  if(o.lid) s+=`<path d="M${cx-r*1.1} ${cy-r*.55} Q${cx} ${cy-r*(o.lidAng||.2)} ${cx+r*1.1} ${cy-r*.75} L${cx+r*1.2} ${cy-r*1.3} L${cx-r*1.2} ${cy-r*1.3}Z" fill="${o.lid}" stroke="#111" stroke-width="4"/>`;
+  return s}
+function sharpGrin(o={}){const w=o.w||130, yc=o.y||-470, h=o.h||52, n=o.n||8, lip=o.lip||'#3a0808', rnd=_R(o.seed||3);
+  const top=yc-h*.55, bot=yc+h*.45, cy=yc-h*1.25;
+  let s=`<path d="M${-w} ${cy} Q${-w*.88} ${top+8} ${-w*.7} ${top} Q0 ${top-14} ${w*.7} ${top} Q${w*.88} ${top+8} ${w} ${cy} Q${w*.85} ${bot-10} ${w*.6} ${bot} Q0 ${bot+18} ${-w*.6} ${bot} Q${-w*.85} ${bot-10} ${-w} ${cy}Z" fill="url(#jfMouth)" stroke="${lip}" stroke-width="5"/>`;
+  for(let i=-n;i<=n;i++){const t=i/n, x=t*w*.78, yT=top-14*(1-t*t)+8*t*t+2, len=(16+rnd()*12)*(1-.35*Math.abs(t)), ww=w*.78/n*.9;
+    s+=`<path d="M${(x-ww/2).toFixed(1)} ${yT.toFixed(1)} L${(x+ww/2).toFixed(1)} ${yT.toFixed(1)} L${(x+rnd()*3-1.5).toFixed(1)} ${(yT+len).toFixed(1)}Z" fill="url(#jfTooth)" stroke="#3a2a14" stroke-width="1.5"/>`;
+    const yB=bot+18*(1-t*t)-8*t*t-2, lb=(12+rnd()*10)*(1-.35*Math.abs(t));
+    if(Math.abs(i)<n) s+=`<path d="M${(x-ww/2).toFixed(1)} ${yB.toFixed(1)} L${(x+ww/2).toFixed(1)} ${yB.toFixed(1)} L${(x+rnd()*3-1.5).toFixed(1)} ${(yB-lb).toFixed(1)}Z" fill="url(#jfTooth)" stroke="#3a2a14" stroke-width="1.5"/>`}
+  if(o.cuts) s+=`<path d="M${-w} ${cy} l-10 -12 M${w} ${cy} l10 -12" stroke="#5e1410" stroke-width="4" stroke-linecap="round"/>`;
+  return s}
+const UNDER=`<defs><linearGradient id="underLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
