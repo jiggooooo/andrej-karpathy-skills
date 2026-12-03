@@ -10,6 +10,7 @@ svg{position:absolute;left:0;top:0} svg text{font-family:M,sans-serif;font-weigh
 #sub{position:absolute;left:40px;right:40px;top:250px;text-align:center;font-size:98px;line-height:1.06;transform-origin:50% 0}
 #sub.g{color:#ff2626}
 #sub .lab{display:inline-block;font-size:34px;letter-spacing:4px;color:#fff;-webkit-text-stroke:0;background:rgba(0,0,0,.72);border:3px solid #ff2626;border-radius:30px;padding:6px 22px 8px;margin-bottom:14px;text-shadow:none}
+#sub.kid .lab{border-color:#fff}#sub.kid .lab i{background:#fff}
 #sub .lab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff2626;margin-right:12px;vertical-align:middle}
 #end{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:120px;line-height:1.15;opacity:0;transform-origin:50% 50%}
 #end small{display:block;font-size:76px;margin-top:60px}
@@ -448,9 +449,9 @@ function setTime(s){
   // Untertitel
   let cur=null; for(let i=0;i<CH.length;i++){const c=CH[i], n=CH[i+1]; if(c.k===0) continue; const end=n?Math.min(n.s-.02,c.e+1.0):Math.min(c.e+.4,VEND); if(v>=c.s-.04&&v<end){cur=c;break}}
   const sub=$('sub');
-  if(cur&&!black){ const ws=cur.w.map(w=>cur.g?w.replace(/[„“]/g,''):w);
-    sub.className='txt'+(cur.g?' g':'');
-    sub.innerHTML=(cur.g?'<span class="lab"><i></i>JEFF</span><br>':'')+ws.map((w,i)=>(!cur.g&&cur.w[i]===cur.a)?`<span class="a">${w}</span>`:w).join(' ');
+  if(cur&&!black){ const ws=cur.w.map(w=>cur.who?w.replace(/[„“]/g,''):w);
+    sub.className='txt'+(cur.g?' g':'')+(cur.who&&!cur.g?' kid':'');
+    sub.innerHTML=(cur.who?`<span class="lab"><i></i>${cur.who}</span><br>`:'')+ws.map((w,i)=>(!cur.g&&cur.w[i]===cur.a)?`<span class="a">${w.replace(/[„“]/g,'')}</span>`:w).join(' ');
     sub.style.transform=`scale(${pop(v,cur.s-.04)})`; sub.style.opacity=1; }
   else sub.style.opacity=0;
   const e=$('end'); e.style.opacity=v>=VEND?1:0; e.style.transform=`scale(${pop(v,VEND)})`;
