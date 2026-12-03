@@ -7,7 +7,7 @@ Markensound: Sirenen aus der Ferne + „Klick-Klick-Klick-Klick … Klick … Kl
 | `timing.py` → `timing.json` | **Ein** Zeitplan für Bild und Ton: 25 Klicks (0–1 s schnell, danach immer langsamer, letzte zwei bei 2,80 und 3,00 s), Stille, Einrasten bei 3,20 s, Herzschläge, Ende 4,90 s |
 | `intro.js` | Komponente: `Intro.build(svgGroup, {monster}, TIMING)` und `Intro.set(t)`. Jeder Klick = Kartengrenze am Zeiger |
 | `intro_sfx.py` → `sound/intro_sfx.wav` | Markensound: dunkle Mechanik-Klicks, Herzschlag, Stille, BOOM (Sub + Obertöne für Handy-Lautsprecher + Braam + Einrast-Klack) |
-| `voice/line.wav` | „Welches Monster jagt dich heute?“ (Niander, eleven_v3 mit Tag `[creepy, slow]`, Variante C), gilt für alle Folgen |
+| `voice/line.wav` | „Lauf! Ein Monster ist ausgebrochen!“ (Basti Boom `VBhW9TV6mNHCxbcqSl17`, eleven_v3, Tags `[shouting] [panicked]`, stability 0.0, Pausen auf max. 0,25 s gekürzt mit `trimpause.py`; Nutzerwahl B, 2026-12-03), gilt für alle Folgen. Proben in `voice/proben/` |
 | `voice/name_<MONSTER>.wav` | gesprochener Name pro Monster |
 | `episode.json` | `{"monster":"GHOSTFACE","display":"Ghostface."}`, **nur das ändern** |
 | `mix_intro.sh` | Stimme + Sound mischen (Stimme vorne, Sound per Sidechain darunter, -14 LUFS) |

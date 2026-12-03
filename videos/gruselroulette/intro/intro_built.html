@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(../fonts/Montserrat-ExtraBold.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M,sans-serif;font-weight:800}
+svg{position:absolute;left:0;top:0} svg text{font-family:M,sans-serif;font-weight:800}
+.txt{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.85)}
+.txt .a{color:#ff2626}
+#sub{position:absolute;left:50px;right:50px;top:1180px;text-align:center;font-size:100px;line-height:1.08;transform-origin:50% 50%}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.08;mix-blend-mode:screen}
+#vig,#red,#flash,#dim{position:absolute;inset:0}
+#red{background:radial-gradient(ellipse at 50% 55%,rgba(255,0,0,0) 30%,rgba(190,0,0,.8) 100%);opacity:0}
+#flash{background:#ff2a2a;opacity:0}#dim{background:#000;opacity:0}
+</style></head><body>
+<div id="stage">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="cam"><g id="intro"></g></g></svg>
+<canvas id="grain" width="540" height="960"></canvas>
+<div id="vig"></div><div id="red"></div><div id="flash"></div><div id="dim"></div>
+<div id="sub" class="txt"></div>
+</div>
+<script src="../chars.js"></script>
+<script src="intro.js"></script>
+<script>
+const TIMING={"clicks":[0.03,0.098,0.166,0.234,0.302,0.37,0.438,0.506,0.574,0.642,0.71,0.778,0.846,0.914,0.982,1.135,1.237,1.359,1.506,1.683,1.894,2.148,2.452,2.8,3],"lock":3.2,"intro":4.9,"target":25,"line":0.12,"name":3.36,"beats":[1,1.6,2.128,2.593],"siren":{"start":0,"stop":2.98,"period":1.5}}, CFG={"monster":"GHOSTFACE","display":"Ghostface."}, LINE={"characters":[{"text":"L","start":0.14,"end":0.22},{"text":"a","start":0.24,"end":0.32},{"text":"u","start":0.32,"end":0.5},{"text":"f","start":0.5,"end":0.62},{"text":"!","start":0.62,"end":0.62},{"text":" ","start":0.62,"end":0.9},{"text":"E","start":0.9,"end":0.94},{"text":"i","start":0.94,"end":0.98},{"text":"n","start":0.98,"end":1.06},{"text":" ","start":1.06,"end":1.12},{"text":"M","start":1.12,"end":1.18},{"text":"o","start":1.18,"end":1.24},{"text":"n","start":1.24,"end":1.36},{"text":"s","start":1.36,"end":1.38},{"text":"t","start":1.38,"end":1.44},{"text":"e","start":1.44,"end":1.5},{"text":"r","start":1.5,"end":1.54},{"text":" ","start":1.54,"end":1.58},{"text":"i","start":1.58,"end":1.62},{"text":"s","start":1.62,"end":1.64},{"text":"t","start":1.64,"end":1.74},{"text":" ","start":1.74,"end":1.8},{"text":"a","start":1.8,"end":1.84},{"text":"u","start":1.84,"end":1.9},{"text":"s","start":1.9,"end":1.96},{"text":"g","start":1.96,"end":2.0},{"text":"e","start":2.02,"end":2.08},{"text":"b","start":2.08,"end":2.12},{"text":"r","start":2.14,"end":2.2},{"text":"o","start":2.2,"end":2.28},{"text":"c","start":2.28,"end":2.34},{"text":"h","start":2.34,"end":2.38},{"text":"e","start":2.38,"end":2.46},{"text":"n","start":2.46,"end":2.58},{"text":"!","start":2.58,"end":2.58}],"words":[{"text":"Lauf!","start":0.14,"end":0.62,"loss":0.8615669250488281},{"text":" ","start":0.62,"end":0.9,"loss":0.4988822937011719},{"text":"Ein","start":0.9,"end":1.06,"loss":0.4560508728027344},{"text":" ","start":1.06,"end":1.12,"loss":0.4610157012939453},{"text":"Monster","start":1.12,"end":1.54,"loss":0.5535926818847656},{"text":" ","start":1.54,"end":1.58,"loss":0.6362533569335938},{"text":"ist","start":1.58,"end":1.74,"loss":0.4837532043457031},{"text":" ","start":1.74,"end":1.8,"loss":0.6350669860839844},{"text":"ausgebrochen!","start":1.8,"end":2.58,"loss":0.6154416891244742}],"loss":0.6066958836146763};
+Intro.build(document.getElementById('intro'),CFG,TIMING);
+// Untertitel: Frage (aus Alignment) + Monstername beim Einrasten
+const W=LINE.words.filter(w=>w.text.trim()).map(w=>({...w,start:w.start+TIMING.line,end:w.end+TIMING.line}));
+// „Lauf! Ein Monster ist ausgebrochen!“ -> „Lauf!“ | „Ein Monster“ | „ist ausgebrochen!“ (ein Akzentwort pro Satz)
+const SUBS=[{s:W[0].start,e:W[1].start-.02,h:`<span class="a">${W[0].text}</span>`},
+            {s:W[1].start,e:W[3].start-.02,h:`${W[1].text} <span class="a">${W[2].text}</span>`},
+            {s:W[3].start,e:TIMING.lock-.3,h:W.slice(3).map(w=>w.text).join(' ')},
+            {s:TIMING.name,e:TIMING.intro,h:`<span class="a">${CFG.display}</span>`}];
+const gc=document.getElementById('grain').getContext('2d'),tiles=[];
+for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
+const pop=(t,a)=>{const x=t-a;if(x<0)return 0;if(x>.25)return 1;return 1+.18*Math.sin(x/.25*Math.PI)*(1-x/.25)};
+window.setTime=function(t){
+  const r=Intro.set(t);
+  document.getElementById('cam').setAttribute('transform',`translate(${r.tx} ${r.ty}) rotate(${r.rot} 540 960) scale(${r.sc})`);
+  document.getElementById('flash').style.opacity=r.flash; document.getElementById('red').style.opacity=r.red; document.getElementById('dim').style.opacity=r.dim;
+  document.getElementById('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) ${40-r.dip*30}%,rgba(0,0,0,${.85+r.dip*.12}) 100%)`;
+  gc.putImageData(tiles[Math.floor(t*30)%6],0,0);
+  const c=SUBS.find(c=>t>=c.s-.04&&t<c.e), sub=document.getElementById('sub');
+  if(c){sub.innerHTML=c.h; sub.style.opacity=1-r.dim; sub.style.transform=`scale(${pop(t,c.s-.04)*(c===SUBS[3]?1.15:1)})`;} else sub.style.opacity=0;
+};
+</script></body></html>

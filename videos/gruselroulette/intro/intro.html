@@ -26,8 +26,10 @@ const TIMING=__TIMING__, CFG=__CFG__, LINE=__LINE__;
 Intro.build(document.getElementById('intro'),CFG,TIMING);
 // Untertitel: Frage (aus Alignment) + Monstername beim Einrasten
 const W=LINE.words.filter(w=>w.text.trim()).map(w=>({...w,start:w.start+TIMING.line,end:w.end+TIMING.line}));
-const SUBS=[{s:W[0].start,e:W[2].start-.02,h:`${W[0].text} <span class="a">${W[1].text}</span>`},
-            {s:W[2].start,e:TIMING.lock-.3,h:W.slice(2).map(w=>w.text).join(' ')},
+// „Lauf! Ein Monster ist ausgebrochen!“ -> „Lauf!“ | „Ein Monster“ | „ist ausgebrochen!“ (ein Akzentwort pro Satz)
+const SUBS=[{s:W[0].start,e:W[1].start-.02,h:`<span class="a">${W[0].text}</span>`},
+            {s:W[1].start,e:W[3].start-.02,h:`${W[1].text} <span class="a">${W[2].text}</span>`},
+            {s:W[3].start,e:TIMING.lock-.3,h:W.slice(3).map(w=>w.text).join(' ')},
             {s:TIMING.name,e:TIMING.intro,h:`<span class="a">${CFG.display}</span>`}];
 const gc=document.getElementById('grain').getContext('2d'),tiles=[];
 for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
@@ -39,6 +41,6 @@ window.setTime=function(t){
   document.getElementById('vig').style.background=`radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) ${40-r.dip*30}%,rgba(0,0,0,${.85+r.dip*.12}) 100%)`;
   gc.putImageData(tiles[Math.floor(t*30)%6],0,0);
   const c=SUBS.find(c=>t>=c.s-.04&&t<c.e), sub=document.getElementById('sub');
-  if(c){sub.innerHTML=c.h; sub.style.opacity=1-r.dim; sub.style.transform=`scale(${pop(t,c.s-.04)*(c===SUBS[2]?1.15:1)})`;} else sub.style.opacity=0;
+  if(c){sub.innerHTML=c.h; sub.style.opacity=1-r.dim; sub.style.transform=`scale(${pop(t,c.s-.04)*(c===SUBS[3]?1.15:1)})`;} else sub.style.opacity=0;
 };
 </script></body></html>

@@ -9,7 +9,7 @@ for l in lines:
         if re.search(r'[.?!]“?$',w['text']): S.append(cur);cur=[]
     if cur: S.append(cur)
 GH={10,15,16,18,19,28,29,31,42,43}
-ACC={0:'23:48.',1:'allein',2:'Popcorn',3:'Film',4:'Handy.',5:'Unbekannte',6:'ran.',7:'„Hallo?',8:'Wer',9:'ruhige',11:'lachst.',12:'Falsche',13:'auf.',14:'Sofort',17:'Herz',20:'Fenster.',21:'Nebel.',22:'ihn.',23:'Maske.',24:'Garten.',25:'Fenster.',26:'winkt',27:'Handy',30:'nicht.“',32:'weg.',33:'knarrt',34:'selbst',35:'Wohnzimmer.',36:'Sofa.',37:'Hinterkopf.',38:'Maske.',39:'nicht',40:'vibriert.',41:'Nachricht:',44:'du.',45:'DEIN',46:'Kommentare'}
+ACC={0:'23:48.',1:'allein',2:'Popcorn',3:'Film',4:'Handy.',5:'Unbekannte',6:'ran.',7:'„Hallo?',8:'Wer',9:'Unbekannte',11:'lachst.',12:'Falsche',13:'auf.',14:'Sofort',17:'Herz',20:'Fenster.',21:'Nebel.',22:'ihn.',23:'Maske.',24:'Garten.',25:'Fenster.',26:'winkt',27:'Handy',30:'nicht.“',32:'weg.',33:'knarrt',34:'selbst',35:'Wohnzimmer.',36:'Sofa.',37:'Hinterkopf.',38:'Maske.',39:'nicht',40:'vibriert.',41:'Nachricht:',44:'du.',45:'DEIN',46:'Kommentare'}
 out=[]
 for k,Sn in enumerate(S):
     g=k in GH; a=ACC.get(k)
