@@ -14,7 +14,7 @@ function slotSVG(i,name){
    <g class="card">
     <rect class="frame" x="-168" y="640" width="336" height="880" rx="26" fill="#170707" stroke="#4a1010" stroke-width="9"/>
     <path d="M-40 650 L40 650 L150 1500 L-150 1500Z" fill="url(#iCone)" opacity=".55"/><ellipse cx="0" cy="1480" rx="140" ry="26" fill="#3a1010"/>
-    <g transform="translate(0 1478) scale(.74)">${MONSTERS[name]({knife:true})}</g>
+    <g transform="translate(0 1478) scale(.66)">${MONSTERS[name]({knife:true})}</g>
     <rect x="-130" y="662" width="260" height="58" rx="10" fill="#000" stroke="#fff" stroke-width="4"/>
     <text x="0" y="704" text-anchor="middle" font-size="34" fill="#fff">${name}</text>
     <rect class="shade" x="-172" y="636" width="344" height="888" rx="28" fill="#000" opacity="0"/>

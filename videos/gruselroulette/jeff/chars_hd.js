@@ -268,3 +268,18 @@ function sharpGrin(o={}){const w=o.w||130, yc=o.y||-470, h=o.h||52, n=o.n||8, li
   if(o.cuts) s+=`<path d="M${-w} ${cy} l-10 -12 M${w} ${cy} l10 -12" stroke="#5e1410" stroke-width="4" stroke-linecap="round"/>`;
   return s}
 const UNDER=`<defs><linearGradient id="underLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+
+// ---------- Schlaksige Proportionen: Beine lang, Körper schmal, Kopf kleiner ----------
+// Schneidet die Figur in Bänder (Originalkoordinaten, Füße bei y=0) und streckt jedes für sich:
+// Schuhe bleiben, Beine x3, Rumpf x1.25, Kopf 0.8 breit / 0.85 hoch. Die Abbildung ist stetig, daher keine Lücken.
+let _lk=0;
+function lanky(svg){const id='lk'+(_lk++), W=2000, sx=.8;
+  const band=(y0,y1,tf)=>`<clipPath id="${id}c${y0}"><rect x="${-W}" y="${y0}" width="${2*W}" height="${y1-y0}"/></clipPath><use href="#${id}" clip-path="url(#${id}c${y0})" transform="${tf}"/>`;
+  return `<defs><g id="${id}">${svg}</g></defs>`+
+    band(-46,400,`scale(${sx} 1)`)+                       // Schuhe:  [-45,0]   -> [-45,0]
+    band(-159,-45,`matrix(${sx} 0 0 3 0 90)`)+            // Beine:   [-158,-45] -> [-384,-45]
+    band(-441,-157.5,`matrix(${sx} 0 0 1.25 0 -186.5)`)+  // Rumpf:   [-440,-158] -> [-736,-384]
+    band(-3000,-439.5,`matrix(${sx} 0 0 .85 0 -362)`);   // Kopf:    -440 -> -736 (gleiche Breite wie Rumpf: keine Kante am Hals)
+}
+const _lf=f=>o=>lanky(f(o));
+PENNY=_lf(PENNYHD); JASON=_lf(JASONHD); FREDDY=_lf(FREDDYHD); CHUCKY=_lf(CHUCKYHD); GHOST=_lf(GHOSTHD); JEFF=_lf(JEFFHD);
