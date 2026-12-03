@@ -16,7 +16,7 @@ SFX={
  'messerzieh':(1.2,'knife being drawn, sharp metallic blade shing, horror'),
  'rennen':  (1.0,'three fast panicked footsteps running on a wooden floor'),
  'klinke':  (2.4,'locked door handle rattled frantically, door shaking but locked, panic'),
- 'fluestern':(1.6,'creepy breath and faint raspy exhale right behind the ear, very close, horror, no words'),
+ 'fluestern':(1.6,'loud raspy creepy exhale breath close to the microphone, someone breathing right behind you, horror'),
  'stich':   (1.0,'fast knife swoosh slash through the air, horror stinger'),
 }
 for k,(d,p) in SFX.items():

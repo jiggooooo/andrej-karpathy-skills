@@ -68,33 +68,19 @@ for k in range(40):
     w=np.sin(2*np.pi*np.cumsum(f0+900*np.sin(2*np.pi*14*tt))/SR)*np.sin(np.pi*tt/.18)**2; i=int(S(at)*SR); bird[i:i+L]+=w*rng.uniform(.3,.7)
 fx+=bird*.25
 L=int(5.4*SR); tt=np.arange(L)/SR; bus=(np.sign(np.sin(2*np.pi*31*tt))*.5+np.sin(2*np.pi*62*tt))*(1+.3*np.sin(2*np.pi*4*tt)); bus=lpf(bus,300)*np.minimum(1,np.minimum(tt/.3,(5.4-tt)/.5)); add(MORN,bus/np.abs(bus).max()*.25)
-# Zettel, Licht aus, Fenster/Wind
-add(11.93,rustle(.6,.4)); add(29.1,click(.7,800,4000))
-add(30.85,creak(.8,.55,420)); add(31.0,noise(2.5,150,900,1)*.35)
-# nasse, barfüßige Schritte
-for k in range(8):
-    a=33.75+k*.45; add(a,(bpf(rng.standard_normal(int(.12*SR)),250,2500)*np.exp(-np.arange(int(.12*SR))/SR*35))/3*.5)
-# Bett knarrt (oben), Decke, Kratzen mit Messer
-add(43.5,creak(1.0,.6,260)); add(46.02,rustle(.9,.45))
-L=int(4.7*SR); tt=np.arange(L)/SR; strokes=np.clip(np.sin(2*np.pi*1.6*tt),0,1)**2
-scr=bpf(rng.standard_normal(L),1800,6500)*strokes*(1+.5*np.sin(2*np.pi*80*tt)); add(48.6,scr/np.abs(scr).max()*.35)
-# Handy
-add(55.62,vib(1.4,.13)); add(58.42,pling(.25)); add(60.5,pling(.25))
-# Atmen von oben
-b=63.3
-while b<68.3: add(b,breath(.7,.4,300,1200)); add(b+.8,breath(.8,.45,250,1000)); b+=1.9
-# Herzschlag beim Zählen, schneller werdend
-b=70.5
-while b<83.0:
-    x=(b-70.5)/12.5; add(b,heart(.45+.4*x)); b+=60/(70+80*x)
-# Schlafsack bewegt sich + Bettknarren
-add(80.92,rustle(1.8,.5)); add(81.4,creak(1.2,.6,240))
-# Rennen, Türklinke rüttelt, Schloss klackt
-for k in range(3): add(90.6+k*.22,thud(.35,90))
-for k in range(9): add(91.05+k*.25,click(.55,600,3000)); add(91.1+k*.25,thud(.2,140))
-add(92.14,thud(.6,60)); add(92.14,click(.8,400,2500))
-# Flüstern / Atem direkt hinter dir
-add(95.1,breath(1.0,.5,400,2500)); add(96.2,breath(1.2,.35,500,3000))
+# Echte Geräusche (ElevenLabs, gen_sfx.py) genau auf die Handlung, die die Stimme beschreibt.
+import subprocess
+def load(k):
+    r=subprocess.run(['ffmpeg','-v','error','-i',f'audio/sfx/{k}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True)
+    x=np.frombuffer(r.stdout,np.float32).astype(float); x=x-x.mean()
+    fr=np.sqrt(np.convolve(x**2,np.ones(2400)/2400,'same'))      # Lautheit des aktiven Teils, nicht der Stille
+    act=np.sort(fr)[int(len(fr)*.8):].mean(); x=x/max(act,1e-6)*.25
+    L=len(x); x*=np.minimum(1,(L-np.arange(L))/(.05*SR)); return x
+FX=[(11.93,'zettel',.5),(29.17,'schalter',.6),(30.85,'fenster',.6),(33.6,'schritte',.55),(43.4,'bett',.55),(46.0,'decke',.45),
+    (48.55,'messer',.9),(55.55,'handy',.4),(58.35,'ping',.3),(60.45,'ping',.3),(63.2,'atmen',.5),(70.5,'herz',.6),
+    (80.9,'schlafsack',.6),(83.05,'messerzieh',.8),(90.55,'rennen',.6),(91.0,'klinke',.7),(94.9,'fluestern',.6)]
+for at,k,g in FX: add(at,load(k),g)
 fx*=silent
+add(97.95,load('stich'),.9)   # Messerhieb klingt in den Tod hinein aus (nach der Stille-Maske)
 fx/=np.abs(fx).max(); save('audio/fx.wav',fx)
 print('ok',DUR)
