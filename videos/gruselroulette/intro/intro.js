@@ -2,8 +2,8 @@
 // Nutzung: Intro.build(svgGroup, {monster:'GHOSTFACE'}, TIMING); dann pro Bild Intro.set(t) -> {sc,tx,ty,flash,red,dim,sub}
 // TIMING kommt aus timing.json (gleiche Datei erzeugt die Klick-Töne -> Bild und Ton immer synchron).
 (function(){
-const MONSTERS={PENNYWISE:PENNY,JASON:JASON,FREDDY:FREDDY,CHUCKY:CHUCKY,GHOSTFACE:GHOST};
-const ORDER=['PENNYWISE','JASON','FREDDY','CHUCKY','GHOSTFACE'];
+const MONSTERS={PENNYWISE:PENNY,JASON:JASON,FREDDY:FREDDY,CHUCKY:CHUCKY,GHOSTFACE:GHOST,JEFF:JEFF};
+const ORDER=['PENNYWISE','JASON','FREDDY','CHUCKY','GHOSTFACE','JEFF'];
 const PITCH=360;
 let T,TGT,G,knots;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ramp=(t,a,b)=>cl((t-a)/(b-a));
@@ -38,7 +38,7 @@ window.Intro={
       <linearGradient id="iBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0505"/><stop offset=".5" stop-color="#0c0303"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
       <rect x="-600" y="-600" width="2280" height="3120" fill="url(#iBg)"/>
       <ellipse cx="540" cy="1520" rx="700" ry="90" fill="#2a0808" opacity=".7"/><ellipse id="iSiren" cx="540" cy="200" rx="900" ry="700" fill="url(#iAura)" opacity="0"/><filter id="iMb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="iMbV" stdDeviation="0 0"/></filter><g id="iStrip" filter="url(#iMb)">`;
-    for(let i=0;i<=TGT+2;i++){ const name=ORDER[((i-TGT+ti)%5+5)%5]; s+=slotSVG(i,name); }
+    for(let i=0;i<=TGT+2;i++){ const name=ORDER[((i-TGT+ti)%ORDER.length+ORDER.length)%ORDER.length]; s+=slotSVG(i,name); }
     s+=`</g><g id="iPtr"><rect x="532" y="600" width="16" height="940" fill="#ffd21f" opacity=".85"/><path d="M490 560 L590 560 L540 625Z" fill="#ffd21f" stroke="#000" stroke-width="7"/></g>
       <text x="540" y="365" text-anchor="middle" font-size="150" fill="#fff" stroke="#000" stroke-width="16" paint-order="stroke">GRUSEL</text>
       <text x="540" y="505" text-anchor="middle" font-size="150" fill="#ff2626" stroke="#000" stroke-width="16" paint-order="stroke">ROULETTE</text>`;

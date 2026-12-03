@@ -157,3 +157,38 @@ function CHUCKY(){let s='';const sk='#f2d0b4';
   for(const [x,y] of [[-70,-545],[-90,-535],[70,-545],[90,-535],[80,-555]]) s+=`<circle cx="${x}" cy="${y}" r="4" fill="#c27a50"/>`;
   s+=`<path d="M-55 -500 Q0 -470 55 -510" stroke="${OUT}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
   return `<g>${s}</g>`}
+// Jeff the Killer (eigener Cartoon-Stil): weißer Hoodie, schwarze Haare, kreideweißes Gesicht, keine Lider, eingeschnittenes Grinsen. Ohne Blut.
+function jeffHead(o={}){let s='';const pr=o.pr===undefined?11:o.pr, dx=o.dx||0, dy=o.dy||0;
+  s+=`<path d="M-175 -640 Q-230 -520 -205 -380 L-170 -430 L-150 -370 L-130 -440 Q-150 -560 -150 -620Z M175 -640 Q230 -520 205 -380 L170 -430 L150 -370 L130 -440 Q150 -560 150 -620Z" fill="#0b0b0d" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=`<circle cx="0" cy="-600" r="152" fill="#f4f3ee" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=`<ellipse cx="-80" cy="-520" rx="30" ry="12" fill="#d9d6cf"/><ellipse cx="80" cy="-520" rx="30" ry="12" fill="#d9d6cf"/>`;
+  for(const sx of [-1,1]){const cx=sx*60;
+    s+=`<circle cx="${cx}" cy="-600" r="58" fill="#141414"/><circle cx="${cx}" cy="-600" r="46" fill="#fbfbf6" stroke="#2a0d0d" stroke-width="4"/>`;
+    s+=`<path d="M${cx-44} ${-592} l18 2 l8 -6 M${cx+42} ${-610} l-16 4 l-6 -8 M${cx-20} ${-560} l8 -12 M${cx+24} ${-562} l-6 -14" stroke="#c43a3a" stroke-width="3" fill="none"/>`;
+    s+=`<circle cx="${cx+dx}" cy="${-600+dy}" r="${pr}" fill="#111"/>`; if(pr>4) s+=`<circle cx="${cx+dx-3}" cy="${-604+dy}" r="3" fill="#fff"/>`;}
+  // Grinsen bis zu den Ohren
+  s+=`<path d="M-138 -545 Q-120 -520 -100 -515 Q0 -440 100 -515 Q120 -520 138 -545 Q118 -500 100 -500 Q0 -405 -100 -500 Q-118 -500 -138 -545Z" fill="#2a0707" stroke="${OUT}" stroke-width="6"/>`;
+  s+=`<path d="M-96 -505 L-80 -486 L-64 -496 L-48 -474 L-32 -486 L-16 -464 L0 -476 L16 -464 L32 -486 L48 -474 L64 -496 L80 -486 L96 -505" fill="none" stroke="#f2efe6" stroke-width="7" stroke-linejoin="round"/>`;
+  s+=`<path d="M-138 -545 L-152 -560 M138 -545 L152 -560" stroke="#5a1414" stroke-width="6" stroke-linecap="round"/>`;
+  s+=`<path d="M-160 -620 Q-170 -790 0 -790 Q170 -790 160 -620 Q150 -690 110 -700 L120 -640 Q80 -700 40 -715 L50 -660 Q10 -715 -30 -712 L-40 -650 Q-70 -710 -110 -700 L-120 -630 Q-140 -680 -160 -620Z" fill="#0b0b0d" stroke="${OUT}" stroke-width="${SW}"/>`;
+  return s}
+function JEFF(o={}){let s='';const HO='#ecebe6', HD='#c9c8c2', SK='#f4f3ee';
+  s+=`<rect x="-95" y="-175" width="80" height="168" rx="22" fill="#1b1b20" stroke="${OUT}" stroke-width="${SW}"/><rect x="15" y="-175" width="80" height="168" rx="22" fill="#1b1b20" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=`<ellipse cx="-62" cy="-6" rx="62" ry="26" fill="#d8d6d0" stroke="${OUT}" stroke-width="${SW}"/><ellipse cx="62" cy="-6" rx="62" ry="26" fill="#d8d6d0" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=`<ellipse cx="0" cy="-440" rx="160" ry="70" fill="${HD}" stroke="${OUT}" stroke-width="${SW}"/>`;
+  const R=o.knife?'M150 -400 Q245 -470 240 -600':'M150 -400 Q205 -300 190 -205';
+  s+=arm('M-150 -400 Q-205 -300 -190 -205',HO)+arm(R,HO);
+  s+=`<path d="M-152 -425 Q-165 -300 -142 -160 L142 -160 Q165 -300 152 -425 Q0 -475 -152 -425Z" fill="${HO}" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=`<path d="M-80 -272 L80 -272 L96 -190 L-96 -190Z" fill="${HD}" stroke="${OUT}" stroke-width="5"/><path d="M-32 -425 L-36 -330 M32 -425 L36 -330" stroke="#888" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<path d="M-120 -360 q20 10 30 -6 M90 -230 q16 8 26 -4 M40 -400 q10 12 24 4" stroke="#9a948a" stroke-width="6" fill="none" opacity=".8"/>`;
+  s+=hand(-190,-205,SK);
+  if(o.knife) s+=`<rect x="226" y="-660" width="30" height="72" rx="8" fill="#2a2a2a" stroke="#000" stroke-width="5"/><path d="M230 -660 L254 -660 L250 -880 Q242 -910 230 -880Z" fill="#cfd6de" stroke="#000" stroke-width="6"/><path d="M243 -670 L241 -870" stroke="#fff" stroke-width="4" opacity=".7"/>`+hand(240,-600,SK);
+  else s+=hand(190,-205,SK);
+  s+=`<rect x="-36" y="-470" width="72" height="50" fill="${SK}" stroke="${OUT}" stroke-width="${SW}"/>`;
+  s+=jeffHead(o);
+  return `<g>${s}</g>`}
+// Nebenfiguren Folge „Schlafsaal 4“
+const BEN=o=>person(Object.assign({hair:'short',hairCol:'#e0b04a',top:'#3e8e5a',topDark:'#2e6c44'},o));
+const MO=o=>person(Object.assign({hair:'short',hairCol:'#1d1410',skin:'#b07a52',top:'#7a5ad0',topDark:'#5c40a8'},o));
+const LINA=o=>person(Object.assign({hair:'long',hairCol:'#2a1a12',top:'#e0577a',topDark:'#b83e5e'},o));
+const TEACH=o=>person(Object.assign({hair:'short',hairCol:'#7a7a7a',top:'#4a5c78',topDark:'#38475e',pants:'#30343c',shoe:'#3a2a22',coat:true,glasses:true},o));

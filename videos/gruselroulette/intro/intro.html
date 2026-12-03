@@ -30,7 +30,7 @@ const W=LINE.words.filter(w=>w.text.trim()).map(w=>({...w,start:w.start+TIMING.l
 const SUBS=[{s:W[0].start,e:W[1].start-.02,h:`<span class="a">${W[0].text}</span>`},
             {s:W[1].start,e:W[3].start-.02,h:`${W[1].text} <span class="a">${W[2].text}</span>`},
             {s:W[3].start,e:TIMING.lock-.3,h:W.slice(3).map(w=>w.text).join(' ')},
-            {s:TIMING.name,e:TIMING.intro,h:`<span class="a">${CFG.display}</span>`}];
+            {s:CFG.name_at||TIMING.name,e:TIMING.intro,h:`<span class="a">${CFG.display}</span>`}];
 const gc=document.getElementById('grain').getContext('2d'),tiles=[];
 for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.length;p+=4){const v=Math.random()*255;im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}tiles.push(im)}
 const pop=(t,a)=>{const x=t-a;if(x<0)return 0;if(x>.25)return 1;return 1+.18*Math.sin(x/.25*Math.PI)*(1-x/.25)};
