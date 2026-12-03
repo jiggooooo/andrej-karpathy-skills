@@ -1,21 +1,23 @@
 # Ton für „Der Lieblingsfilm“ (Story-Teil nach dem Intro). Zeiten in Stimm-Zeit v; Story-Zeit = v + OFF
 import numpy as np, wave
-SR=48000; OFF=0.4; VEND=86.75; DUR=89.85; N=int(SR*DUR); t=np.arange(N)/SR; rng=np.random.default_rng(5)
+SR=48000; OFF=0.4; VEND=86.75; CUT,D=14.2,1.65; DUR=89.85-D;
+S=lambda v: OFF+(v if v<CUT else v-D)   # alte Stimm-Zeit -> Story-Zeit (siehe cut.py)
+N=int(SR*DUR); t=np.arange(N)/SR; rng=np.random.default_rng(5)
 def lpf(x,fc,order=2):
     X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); X/=(1+(f/fc)**(2*order))**.5; return np.fft.irfft(X,len(x))
 def bpf(x,lo,hi): return lpf(x,hi)-lpf(x,lo)
-def env(pts): xs,ys=zip(*[(a+OFF,b) for a,b in pts]); return np.interp(t,xs,ys)
+def env(pts): xs,ys=zip(*[(S(a) if a>=0 else a+OFF,b) for a,b in pts]); return np.interp(t,xs,ys)
 def save(n,x):
     x=np.clip(x,-1,1); o=wave.open(n,'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((x*32767).astype(np.int16).tobytes()); o.close()
 # Drone durchgehend, vor dem ersten Hit leiser, Endkarte still
 dr=(np.sin(2*np.pi*55*t)+.8*np.sin(2*np.pi*55.35*t+1)+.45*np.sin(2*np.pi*82.4*t)+.25*np.sin(2*np.pi*110.2*t))*(1+.25*np.sin(2*np.pi*.13*t))
 nz=lpf(rng.standard_normal(N),220,3); nz/=np.abs(nz).max(); dr=dr/np.abs(dr).max()*.8+nz*.35
-dr*=env([(-OFF,0),(0,1),(40.4,1),(41.6,.25),(41.77,1.15),(VEND-.1,1.2),(VEND+.05,0),(DUR,0)])
+dr*=env([(-OFF,0),(0,1),(40.4,1),(41.6,.25),(41.77,1.15),(VEND-.1,1.2),(VEND+.05,0),(DUR+D,0)])
 save('audio/bed.wav',dr*.05)
 # Bass-Hits: Maske im Garten, Maske weg, Maske im TV, Hauptdarsteller (lautester)
 hits=np.zeros(N)
 for at,g,dec in [(41.77,.5,1.1),(57.93,.55,1.1),(70.70,.6,1.2),(77.96,1.0,1.5)]:
-    L=int(2.4*SR); i=int((at+OFF)*SR); tt=np.arange(L)/SR
+    L=int(2.4*SR); i=int(S(at)*SR); tt=np.arange(L)/SR
     f=38+70*np.exp(-tt*9); ph=2*np.pi*np.cumsum(f)/SR
     bb=np.sin(ph)*np.exp(-tt*(3.2/dec)); th=lpf(rng.standard_normal(L),150)*np.exp(-tt*25)*6
     w=(bb+th)*np.minimum(1,tt/.004); n=min(L,N-i); hits[i:i+n]+=w[:n]*g
@@ -23,7 +25,7 @@ hits=hits/np.abs(hits).max()*.9
 save('audio/hits.wav',hits)
 fx=np.zeros(N)
 def add(at,seg,g=1.):
-    i=int((at+OFF)*SR); n=min(len(seg),N-i); fx[i:i+n]+=seg[:n]*g
+    i=int(S(at)*SR); n=min(len(seg),N-i); fx[i:i+n]+=seg[:n]*g
 def rustle(dur,g):
     L=int(dur*SR); tt=np.arange(L)/SR; grain=np.abs(lpf(rng.standard_normal(L),25))*8
     s=bpf(rng.standard_normal(L),700,3800)*grain*np.sin(np.pi*tt/dur)**.7; return s/np.abs(s).max()*g

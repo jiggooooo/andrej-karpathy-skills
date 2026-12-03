@@ -292,7 +292,8 @@ for(let i=0;i<6;i++){const im=gc.createImageData(540,960);for(let p=0;p<im.data.
 const SPEAK=CH.map(c=>[c.s,c.e,c.g?'g':null]).filter(c=>c[2]).concat([[12.54,14.2,'y'],[54.17,56.1,'y']]);
 
 function setTime(s){
-  const t=s-OFF;     // Stimm-Zeit
+  let t=s-OFF;       // Stimm-Zeit (alte Achse)
+  if(t>=14.2) t+=1.65;  // Zeile nach „Wer ist da?“ herausgeschnitten (cut.py)
   let sc=1,tx=0,ty=0,scene='sRoom';
   const drift=[Math.sin(s*.9)*7, Math.cos(s*.7)*5, Math.sin(s*.5)*.5];
   let rig='translate(0 0)';
