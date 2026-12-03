@@ -269,6 +269,39 @@ function sharpGrin(o={}){const w=o.w||130, yc=o.y||-470, h=o.h||52, n=o.n||8, li
   return s}
 const UNDER=`<defs><linearGradient id="underLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
 
+// ---------- JACK THE RIPPER ----------
+// Gesicht im Schatten (niemand weiß, wie er aussah): Zylinder, Umhang mit rotem Futter, Arzttasche, Grusel-Augen
+function JACKHD(o={}){let s=HD2_DEFS;const C='#16151a', CD='#0b0b0e';
+  s+=`<defs><linearGradient id="jkHatSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".92"/><stop offset=".55" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`;
+  s+=legs('#1c1b20','#0d0d10');
+  // Umhang hinten mit rotem Futter
+  s+=`<path d="M-175 -430 Q-250 -200 -240 -30 L240 -30 Q250 -200 175 -430Z" fill="#6a0d14" stroke="#000" stroke-width="6"/><path d="M-175 -430 Q-250 -200 -240 -30 L240 -30 Q250 -200 175 -430Z" fill="url(#sideShade)"/>`;
+  const R=o.knife?'M150 -400 Q245 -470 240 -600':'M150 -400 Q205 -300 190 -205';
+  s+=limb('M-150 -400 Q-205 -300 -190 -205',C,58)+limb(R,C,58);
+  // langer Mantel
+  const COAT='M-160 -430 Q-178 -260 -170 -60 L170 -60 Q178 -260 160 -430 Q0 -480 -160 -430Z';
+  s+=`<path d="${COAT}" fill="${C}" stroke="#000" stroke-width="6"/><clipPath id="jkC"><path d="${COAT}"/></clipPath><g clip-path="url(#jkC)"><rect x="-190" y="-490" width="380" height="440" filter="url(#hdGrain)" opacity=".5"/><path d="${COAT}" fill="url(#sideShade)"/></g>`;
+  s+=`<path d="M0 -440 L0 -60" stroke="#000" stroke-width="5"/>`+[-380,-310,-240,-170].map(y=>`<circle cx="-24" cy="${y}" r="8" fill="#3a3a44" stroke="#000" stroke-width="3"/>`).join('');
+  s+=`<path d="M-70 -445 L0 -360 L70 -445 L40 -470 L0 -420 L-40 -470Z" fill="${CD}" stroke="#000" stroke-width="5"/><path d="M-30 -440 L0 -400 L30 -440Z" fill="#e9e4da" stroke="#000" stroke-width="3"/>`;
+  // Kragen des Umhangs
+  s+=`<path d="M-175 -430 Q-200 -520 -150 -560 L-110 -470Z M175 -430 Q200 -520 150 -560 L110 -470Z" fill="#6a0d14" stroke="#000" stroke-width="5"/>`;
+  s+=hand5(-190,-205,'#141317');
+  // Arzttasche in der linken Hand
+  s+=`<g transform="translate(-190 -205)"><path d="M-34 4 Q0 -22 34 4" stroke="#000" stroke-width="10" fill="none"/><rect x="-80" y="4" width="160" height="44" rx="14" fill="#2a1a12" stroke="#000" stroke-width="6"/><rect x="-80" y="4" width="160" height="16" rx="8" fill="#3a2418" stroke="#000" stroke-width="4"/><circle cx="0" cy="12" r="7" fill="#c9a86a" stroke="#000" stroke-width="3"/></g>`;
+  if(o.knife) s+=`<path d="M232 -665 L252 -665 L250 -588 L234 -588Z" fill="#3a2418" stroke="#000" stroke-width="5"/><path d="M228 -665 L256 -665 L252 -905 Q244 -930 232 -890Z" fill="url(#mtl)" stroke="#000" stroke-width="6"/><path d="M244 -680 L242 -880" stroke="#fff" stroke-width="3" opacity=".6"/>`+hand5(240,-600,'#141317');
+  else s+=hand5(190,-205,'#141317');
+  // Gesicht: blass, eingefallen, im Schatten der Hutkrempe – nur Augen und Grinsen leuchten
+  s+=UNDER+gauntFace('#cfc8bc',{id:'jk',grain:.7});
+  s+=sunkenEye(-58,-618,{r:34,ir:13,iris:'#c9a23a',white:'#efe6c8',seed:4})+sunkenEye(58,-618,{r:34,ir:13,iris:'#c9a23a',white:'#efe6c8',seed:9});
+  s+=`<path d="M-130 -760 L130 -760 L140 -560 L-140 -560Z" fill="url(#jkHatSh)"/>`;
+  s+=sharpGrin({w:96,y:-480,h:40,n:7,lip:'#2a0606',seed:23});
+  s+=`<path d="M-88 -540 Q-70 -500 -60 -470 M88 -540 Q70 -500 60 -470" stroke="#3a3530" stroke-width="5" fill="none" opacity=".7"/>`;
+  // Zylinder
+  s+=`<ellipse cx="0" cy="-748" rx="235" ry="40" fill="${C}" stroke="#000" stroke-width="6"/><ellipse cx="0" cy="-755" rx="215" ry="24" fill="#222128"/>`;
+  s+=`<path d="M-128 -755 L-140 -1060 Q0 -1080 140 -1060 L128 -755Z" fill="${C}" stroke="#000" stroke-width="6"/><path d="M-128 -755 L-140 -1060 Q0 -1080 140 -1060 L128 -755Z" fill="url(#sideShade)"/>`;
+  s+=`<path d="M-131 -800 L131 -800 L133 -840 L-133 -840Z" fill="#5a0a10" stroke="#000" stroke-width="4"/><ellipse cx="0" cy="-1062" rx="140" ry="22" fill="#222128" stroke="#000" stroke-width="5"/><path d="M-90 -1040 L-84 -860" stroke="#fff" stroke-width="8" opacity=".1"/>`;
+  return `<g>${s}</g>`}
+
 // ---------- Schlaksige Proportionen: Beine lang, Körper schmal, Kopf kleiner ----------
 // Schneidet die Figur in Bänder (Originalkoordinaten, Füße bei y=0) und streckt jedes für sich:
 // Schuhe bleiben, Beine x3, Rumpf x1.25, Kopf 0.8 breit / 0.85 hoch. Die Abbildung ist stetig, daher keine Lücken.
@@ -282,4 +315,4 @@ function lanky(svg){const id='lk'+(_lk++), W=2000, sx=.8;
     band(-3000,-439.5,`matrix(${sx} 0 0 .85 0 -362)`);   // Kopf:    -440 -> -736 (gleiche Breite wie Rumpf: keine Kante am Hals)
 }
 const _lf=f=>o=>lanky(f(o));
-PENNY=_lf(PENNYHD); JASON=_lf(JASONHD); FREDDY=_lf(FREDDYHD); CHUCKY=_lf(CHUCKYHD); GHOST=_lf(GHOSTHD); JEFF=_lf(JEFFHD);
+PENNY=_lf(PENNYHD); JASON=_lf(JASONHD); FREDDY=_lf(FREDDYHD); CHUCKY=_lf(CHUCKYHD); GHOST=_lf(GHOSTHD); JEFF=_lf(JEFFHD); var JACK=_lf(JACKHD);

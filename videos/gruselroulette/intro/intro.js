@@ -2,8 +2,8 @@
 // Nutzung: Intro.build(svgGroup, {monster:'GHOSTFACE'}, TIMING); dann pro Bild Intro.set(t) -> {sc,tx,ty,flash,red,dim,sub}
 // TIMING kommt aus timing.json (gleiche Datei erzeugt die Klick-Töne -> Bild und Ton immer synchron).
 (function(){
-const MONSTERS={PENNYWISE:PENNY,JASON:JASON,FREDDY:FREDDY,CHUCKY:CHUCKY,GHOSTFACE:GHOST,JEFF:JEFF};
-const ORDER=['PENNYWISE','JASON','FREDDY','CHUCKY','GHOSTFACE','JEFF'];
+const MONSTERS={PENNYWISE:PENNY,JASON:JASON,FREDDY:FREDDY,CHUCKY:CHUCKY,GHOSTFACE:GHOST,JEFF:JEFF,JACK:JACK};
+const ORDER=['PENNYWISE','JASON','FREDDY','CHUCKY','GHOSTFACE','JEFF','JACK'];
 const PITCH=360;
 let T,TGT,G,knots;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ramp=(t,a,b)=>cl((t-a)/(b-a));
