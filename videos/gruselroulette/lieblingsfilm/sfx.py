@@ -1,6 +1,6 @@
 # Ton für „Der Lieblingsfilm“ (Story-Teil nach dem Intro). Zeiten in Stimm-Zeit v; Story-Zeit = v + OFF
 import numpy as np, wave
-SR=48000; OFF=0.4; VEND=86.75; CUT,D=14.2,1.65; DUR=89.85-D;
+SR=48000; OFF=0.4; VEND=106.0; CUT,D=14.2,1.65; DUR=VEND+OFF+2.7-D;
 S=lambda v: OFF+(v if v<CUT else v-D)   # alte Stimm-Zeit -> Story-Zeit (siehe cut.py)
 N=int(SR*DUR); t=np.arange(N)/SR; rng=np.random.default_rng(5)
 def lpf(x,fc,order=2):
@@ -12,16 +12,16 @@ def save(n,x):
 # Drone durchgehend, vor dem ersten Hit leiser, Endkarte still
 dr=(np.sin(2*np.pi*55*t)+.8*np.sin(2*np.pi*55.35*t+1)+.45*np.sin(2*np.pi*82.4*t)+.25*np.sin(2*np.pi*110.2*t))*(1+.25*np.sin(2*np.pi*.13*t))
 nz=lpf(rng.standard_normal(N),220,3); nz/=np.abs(nz).max(); dr=dr/np.abs(dr).max()*.8+nz*.35
-dr*=env([(-OFF,0),(0,1),(40.4,1),(41.6,.25),(41.77,1.15),(VEND-.1,1.2),(VEND+.05,0),(DUR+D,0)])
+dr*=env([(-OFF,0),(0,1),(40.4,1),(41.6,.25),(41.77,1.15),(81.45,1.2),(81.5,.6),(85.6,.6),(87.5,.3),(87.58,1.3),(89.25,1.3),(89.3,0),(91.3,0),(91.6,.8),(VEND-.1,.9),(VEND+.05,0),(DUR+D,0)])
 save('audio/bed.wav',dr*.05)
 # Bass-Hits: Maske im Garten, Maske weg, Maske im TV, Hauptdarsteller (lautester)
 hits=np.zeros(N)
-for at,g,dec in [(41.77,.5,1.1),(57.93,.55,1.1),(70.70,.6,1.2),(77.96,1.0,1.5)]:
+for at,g,dec in [(41.77,.5,1.1),(57.93,.55,1.1),(70.70,.6,1.2),(77.96,.8,1.3),(87.58,1.0,1.5)]:
     L=int(2.4*SR); i=int(S(at)*SR); tt=np.arange(L)/SR
     f=38+70*np.exp(-tt*9); ph=2*np.pi*np.cumsum(f)/SR
     bb=np.sin(ph)*np.exp(-tt*(3.2/dec)); th=lpf(rng.standard_normal(L),150)*np.exp(-tt*25)*6
     w=(bb+th)*np.minimum(1,tt/.004); n=min(L,N-i); hits[i:i+n]+=w[:n]*g
-hits=hits/np.abs(hits).max()*.9
+hits=hits/np.abs(hits).max()*.9*np.where((t>S(89.3))&(t<S(91.3)),0,1)  # „Dann Stille“
 save('audio/hits.wav',hits)
 fx=np.zeros(N)
 def add(at,seg,g=1.):
@@ -79,7 +79,17 @@ add(59.95,creak(.9,.7,300))
 L=int(.5*SR); st=lpf(rng.standard_normal(L),4000)*np.minimum(1,np.minimum(np.arange(L)/SR/.02,(L/SR-np.arange(L)/SR)/.1)); add(62.3,st/np.abs(st).max()*.18)
 # Handy vibriert (leise, tiefpass)
 add(73.85,vib(1.25,.13))
+# Ende: Licht-Klick, Atmen am Ohr, Schrei (hart abgeschnitten), TV-Brummen der Überwachungskamera
+add(81.45,click(.8))
+def breath(dur,g,lo,hi):
+    L=int(dur*SR); tt=np.arange(L)/SR; s=bpf(rng.standard_normal(L),lo,hi)*np.sin(np.pi*tt/dur)**1.5; return s/np.abs(s).max()*g
+b=82.3
+while b<85.5: add(b,breath(.55,.45,350,1500)); add(b+.6,breath(.6,.5,300,1200)); b+=1.35
+import wave as _w
+_s=_w.open('audio/ende/scream.wav'); sc=np.frombuffer(_s.readframes(_s.getnframes()),np.int16).astype(float)/32767; _s.close()
+sc=sc[:int(.95*SR)]; sc[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR)); scr=np.zeros(N); i0=int(S(88.3)*SR); scr[i0:i0+len(sc)]=sc/np.abs(sc).max()*.8; save('audio/scream_track.wav',scr)
+L=int(8.8*SR); tt=np.arange(L)/SR; hum=(np.sin(2*np.pi*60*tt)*.6+np.sin(2*np.pi*120*tt)*.3)*np.minimum(1,np.minimum(tt/.3,(8.8-tt)/.3)); add(91.38,hum*.1)
 # „bevor er anruft“: gedämpftes Klingeln
-add(85.4,ring(1.3,.22))
+add(104.55,ring(1.3,.22))
 fx/=np.abs(fx).max(); save('audio/fx.wav',fx)
 print('ok')
