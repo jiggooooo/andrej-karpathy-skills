@@ -1,6 +1,6 @@
 #!/bin/sh
 # Stimme vorne; Effekte per Sidechain darunter; Drone leise; Hits; -14 LUFS
-ffmpeg -v error -y -i audio/voice2.wav -i audio/fx.wav -i audio/bed.wav -i audio/hits.wav -filter_complex "
+ffmpeg -v error -y -i audio/voice3.wav -i audio/fx.wav -i audio/bed.wav -i audio/hits.wav -filter_complex "
 [0]aresample=48000,adelay=400,apad=whole_dur=89.85,volume=1.0,asplit=2[v][sc];
 [1]volume=0.32[fx];[fx][sc]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[fxd];
 [2]volume=1.0[bed];[3]volume=0.6[h];
